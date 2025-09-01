@@ -1,33 +1,43 @@
-<!-- Sticky page header (inside .main so sticky works with its scroll) -->
+<!-- Sticky Admin Header Component -->
 <div class="admin-header-sticky">
   <div class="admin-header">
     <div class="header-content">
-      <!-- LEFT: breadcrumbs + title -->
+      <!-- LEFT: Breadcrumbs + Title -->
       <div class="header-left">
-        <nav class="breadcrumb-nav" *ngIf="breadcrumbs?.length">
+        <!-- Breadcrumb Navigation -->
+        <nav class="breadcrumb-nav" *ngIf="breadcrumbs && breadcrumbs.length > 0">
           <ol class="breadcrumb">
             <li class="breadcrumb-item"
                 *ngFor="let item of breadcrumbs"
                 [ngClass]="{ 'active': item.active }">
-              <a *ngIf="item.route && !item.active" [routerLink]="item.route">{{ item.label }}</a>
-              <span *ngIf="!item.route || item.active">{{ item.label }}</span>
+              <a *ngIf="item.route && !item.active" [routerLink]="item.route">
+                <i *ngIf="item.icon" [ngClass]="item.icon"></i>
+                {{ item.label }}
+              </a>
+              <span *ngIf="!item.route || item.active">
+                <i *ngIf="item.icon" [ngClass]="item.icon"></i>
+                {{ item.label }}
+              </span>
             </li>
           </ol>
         </nav>
 
+        <!-- Title Section -->
         <div class="title-section">
-          <h1 class="page-title m-0">Products</h1>
-          <p class="page-subtitle m-0">Manage your product inventory and catalog</p>
+          <h1 class="page-title">{{ title }}</h1>
+          <p class="page-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
         </div>
       </div>
 
-      <!-- RIGHT: header actions -->
-      <div class="header-right" *ngIf="actions?.length">
+      <!-- RIGHT: Action Buttons -->
+      <div class="header-right" *ngIf="actions && actions.length > 0">
         <div class="header-actions">
           <button *ngFor="let action of actions"
+                  type="button"
                   class="action-btn"
                   [ngClass]="'btn-' + (action.type || 'primary')"
                   [routerLink]="action.route"
+                  [disabled]="action.disabled"
                   (click)="executeAction(action)">
             <i *ngIf="action.icon" [ngClass]="action.icon"></i>
             {{ action.label }}
@@ -35,34 +45,5 @@
         </div>
       </div>
     </div>
-  </div>
-</div>
-
-<!-- Page body: main list + right rail (flex) -->
-<div class="page-shell">
-  <div class="page-flex">
-    <section class="page-main">
-      <!-- your list/card grid goes here -->
-      <ng-content></ng-content>
-      <!-- or keep your existing product list markup -->
-    </section>
-
-    <aside class="page-rail">
-      <!-- Right actions -->
-      <div class="rail-card">
-        <button class="rail-link" (click)="onAdd()">
-          <i class="bi bi-plus-lg"></i>
-          Add Product
-        </button>
-        <button class="rail-link" (click)="onImport()">
-          <i class="bi bi-cloud-arrow-down"></i>
-          Import Products
-        </button>
-        <button class="rail-link" (click)="onExport()">
-          <i class="bi bi-cloud-arrow-up"></i>
-          Export Products
-        </button>
-      </div>
-    </aside>
   </div>
 </div>

@@ -1,64 +1,103 @@
-<!-- Admin Header Component in Action -->
+<!-- Professional Admin Header -->
 <app-admin-header
-  title="Dashboard"
-  subtitle="Welcome back! Here's what's happening with your store."
+  [title]="headerTitle"
+  [subtitle]="headerSubtitle"
   [breadcrumbs]="breadcrumbs"
   [actions]="headerActions">
 </app-admin-header>
 
 <!-- Dashboard Content -->
 <div class="dashboard-content">
+  <!-- Stats Grid -->
   <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-icon">
-        <i class="bi bi-box-seam"></i>
+    <div class="stat-card" *ngFor="let stat of stats">
+      <div class="stat-header">
+        <div class="stat-title">{{ stat.title }}</div>
+        <div class="stat-icon" [ngClass]="stat.bgClass">
+          <i [ngClass]="stat.icon"></i>
+        </div>
       </div>
-      <div class="stat-info">
-        <h3>1,234</h3>
-        <p>Total Products</p>
-      </div>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-icon">
-        <i class="bi bi-cart3"></i>
-      </div>
-      <div class="stat-info">
-        <h3>56</h3>
-        <p>Pending Orders</p>
-      </div>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-icon">
-        <i class="bi bi-people"></i>
-      </div>
-      <div class="stat-info">
-        <h3>890</h3>
-        <p>Total Customers</p>
-      </div>
-    </div>
-
-    <div class="stat-card">
-      <div class="stat-icon">
-        <i class="bi bi-currency-dollar"></i>
-      </div>
-      <div class="stat-info">
-        <h3>$12,345</h3>
-        <p>Monthly Revenue</p>
+      <div class="stat-value">{{ stat.value }}</div>
+      <div class="stat-change" [ngClass]="stat.changeType">
+        <i [ngClass]="stat.changeType === 'positive' ? 'bi bi-arrow-up' : 'bi bi-arrow-down'"></i>
+        {{ stat.change }}
       </div>
     </div>
   </div>
 
-  <div class="dashboard-widgets">
-    <div class="widget">
-      <h3>Recent Orders</h3>
-      <p>Order management and tracking</p>
+  <!-- Charts Grid -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="card-header">
+        <h2 class="card-title">Revenue Overview</h2>
+        <button class="action-btn btn-secondary" (click)="filterRevenue()">
+          <i class="bi bi-filter"></i> Filter
+        </button>
+      </div>
+      <div class="chart-placeholder">
+        <i class="bi bi-bar-chart" style="font-size: 2rem;"></i>
+        <span style="margin-left: 0.5rem;">Revenue Chart</span>
+      </div>
     </div>
 
-    <div class="widget">
-      <h3>Quick Actions</h3>
-      <p>Common administrative tasks</p>
+    <div class="chart-card">
+      <div class="card-header">
+        <h2 class="card-title">Traffic Sources</h2>
+        <button class="action-btn btn-secondary">
+          <i class="bi bi-three-dots"></i>
+        </button>
+      </div>
+      <div class="chart-placeholder">
+        <i class="bi bi-pie-chart" style="font-size: 2rem;"></i>
+        <span style="margin-left: 0.5rem;">Traffic Chart</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tables Grid -->
+  <div class="tables-grid">
+    <!-- Recent Orders -->
+    <div class="table-card">
+      <div class="card-header">
+        <h2 class="card-title">Recent Orders</h2>
+        <button class="action-btn btn-secondary" (click)="viewAllOrders()">
+          <i class="bi bi-arrow-right"></i> View All
+        </button>
+      </div>
+
+      <div class="product-row" *ngFor="let order of recentOrders">
+        <div class="product-img">
+          <i class="bi bi-bag"></i>
+        </div>
+        <div class="product-info">
+          <div class="product-name">{{ order.orderNumber }}</div>
+          <div class="product-category">{{ order.time }}</div>
+        </div>
+        <div class="product-stock high-stock">{{ order.amount }}</div>
+      </div>
+    </div>
+
+    <!-- Popular Products -->
+    <div class="table-card">
+      <div class="card-header">
+        <h2 class="card-title">Popular Products</h2>
+        <button class="action-btn btn-secondary" (click)="viewAllProducts()">
+          <i class="bi bi-arrow-right"></i> View All
+        </button>
+      </div>
+
+      <div class="product-row" *ngFor="let product of popularProducts">
+        <div class="product-img">
+          <i [ngClass]="product.icon"></i>
+        </div>
+        <div class="product-info">
+          <div class="product-name">{{ product.name }}</div>
+          <div class="product-category">{{ product.category }}</div>
+        </div>
+        <div class="product-stock" [ngClass]="getStockClass(product.stockLevel)">
+          {{ product.stock }} in stock
+        </div>
+      </div>
     </div>
   </div>
 </div>

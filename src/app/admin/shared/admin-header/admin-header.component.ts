@@ -4,6 +4,7 @@ export interface BreadcrumbItem {
   label: string;
   route?: string;
   active?: boolean;
+  icon?: string;
 }
 
 export interface HeaderAction {
@@ -12,6 +13,7 @@ export interface HeaderAction {
   route?: string;
   action?: () => void;
   type?: 'primary' | 'secondary' | 'success' | 'danger';
+  disabled?: boolean;
 }
 
 @Component({
@@ -26,12 +28,13 @@ export class AdminHeaderComponent {
   @Input() breadcrumbs: BreadcrumbItem[] = [];
   @Input() actions: HeaderAction[] = [];
 
-  executeAction(action: HeaderAction) {
-    if (action.action) {
+  /**
+   * Execute the action callback if it exists
+   * @param action - The HeaderAction to execute
+   */
+  executeAction(action: HeaderAction): void {
+    if (action.action && !action.disabled) {
       action.action();
     }
   }
-  onAdd(){}
-  onImport(){}
-  onExport(){}
 }
