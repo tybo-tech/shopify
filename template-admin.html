@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopVista - E-Commerce Dashboard</title>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --white: #ffffff;
+            --cloud: #f8fafc;
+            --grey-light: #e2e8f0;
+            --grey: #64748b;
+            --black: #1e293b;
+            --primary: #f59e0b;
+            --secondary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --purple: #8b5cf6;
+            --border: 1px solid #e2e8f0;
+            --box-shadow-x: 0 1px 3px rgba(2, 6, 23, 0.1);
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --box-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --default-font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --page-max: 1400px;
+            --admin-header-h: 76px;
+            --sidebar-width: 260px;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--default-font-family);
+            background-color: #f1f5f9;
+            color: var(--black);
+            line-height: 1.5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--white);
+            border-right: var(--border);
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            z-index: 900;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0 0.75rem 1.5rem;
+            border-bottom: var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--grey);
+            padding: 0 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--grey);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--cloud);
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            width: 24px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+        }
+
+        /* Admin Header Styles */
+        .admin-header-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: var(--box-shadow-x);
+            border-bottom: var(--border);
+        }
+
+        .admin-header {
+            background: var(--white);
+            padding: 1.5rem 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: var(--page-max);
+            margin: 0 auto;
+        }
+
+        .header-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header-right {
+            flex-shrink: 0;
+            align-self: flex-start;
+        }
+
+        .breadcrumb-nav {
+            margin-bottom: 0.75rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.75rem;
+            align-items: center;
+        }
+
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            color: var(--grey);
+            font-weight: 500;
+        }
+
+        .breadcrumb-item:not(:last-child)::after {
+            content: '/';
+            margin: 0 0.5rem;
+            color: var(--grey-light);
+            font-weight: 400;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .breadcrumb-item a {
+            color: var(--grey);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            font-weight: 500;
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--primary);
+        }
+
+        .title-section {
+            margin-top: 0.25rem;
+        }
+
+        .page-title {
+            color: var(--black);
+            font-size: 1.875rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+        }
+
+        .page-subtitle {
+            color: var(--grey);
+            font-size: 0.875rem;
+            margin: 0.5rem 0 0 0;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-direction: row;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            line-height: 1.5;
+            text-align: center;
+            min-height: 40px;
+            font-family: inherit;
+        }
+
+        .action-btn:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .action-btn i {
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .action-btn.btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 1px solid var(--primary);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-primary:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .action-btn.btn-primary:active {
+            transform: translateY(0);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-secondary {
+            background: var(--white);
+            color: var(--black);
+            border: var(--border);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-secondary:hover:not(:disabled) {
+            background: var(--cloud);
+            transform: translateY(-1px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .action-btn.btn-secondary:active {
+            transform: translateY(0);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            max-width: var(--page-max);
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow-x);
+            border: var(--border);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .stat-title {
+            color: var(--grey);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .bg-blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--secondary);
+        }
+
+        .bg-green {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .bg-orange {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--primary);
+        }
+
+        .bg-purple {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--purple);
+        }
+
+        .stat-value {
+            font-size: 1.875rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .positive {
+            color: var(--success);
+        }
+
+        .negative {
+            color: var(--danger);
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow-x);
+            border: var(--border);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .chart-placeholder {
+            background: var(--cloud);
+            border-radius: 8px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--grey);
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .table-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow-x);
+            border: var(--border);
+        }
+
+        .product-row {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: var(--border);
+        }
+
+        .product-row:last-child {
+            border-bottom: none;
+        }
+
+        .product-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 1rem;
+            background: var(--cloud);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--grey);
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--grey);
+        }
+
+        .product-stock {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .high-stock {
+            color: var(--success);
+        }
+
+        .medium-stock {
+            color: var(--primary);
+        }
+
+        .low-stock {
+            color: var(--danger);
+        }
+
+        /* Responsive Design */
+        @media only screen and (max-width: 1024px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                gap: 1.5rem;
+            }
+
+            .action-btn {
+                padding: 10px 16px;
+                font-size: 0.8125rem;
+            }
+        }
+
+        @media only screen and (max-width: 900px) {
+            .tables-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1.5rem;
+            }
+
+            .header-right {
+                align-self: stretch;
+            }
+
+            .header-actions {
+                justify-content: flex-start;
+                width: 100%;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media only screen and (max-width: 600px) {
+            :root {
+                --admin-header-h: 68px;
+            }
+
+            .admin-header {
+                padding: 1rem 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .header-left {
+                width: 100%;
+            }
+
+            .header-right {
+                width: 100%;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+                min-width: 0;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .page-subtitle {
+                font-size: 0.8125rem;
+            }
+
+            .dashboard-content {
+                padding: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--grey);
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="bi bi-cart3"></i>
+                </div>
+                <span>ShopVista</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <h3 class="nav-title">Main</h3>
+            <a href="#" class="nav-item active">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-cart"></i>
+                <span>Orders</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-box-seam"></i>
+                <span>Products</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-people"></i>
+                <span>Customers</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <h3 class="nav-title">Management</h3>
+            <a href="#" class="nav-item">
+                <i class="bi bi-bar-chart"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-tags"></i>
+                <span>Discounts</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-chat-left-text"></i>
+                <span>Reviews</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <h3 class="nav-title">Settings</h3>
+            <a href="#" class="nav-item">
+                <i class="bi bi-gear"></i>
+                <span>Store Settings</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-credit-card"></i>
+                <span>Payments</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sticky Admin Header Component -->
+        <div class="admin-header-sticky">
+            <div class="admin-header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <button class="menu-toggle">
+                            <i class="bi bi-list"></i>
+                        </button>
+                        <!-- Breadcrumb Navigation -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a href="#">
+                                        <i class="bi bi-house"></i> Home
+                                    </a>
+                                </li>
+                                <li class="breadcrumb-item active">
+                                    Dashboard
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <!-- Title Section -->
+                        <div class="title-section">
+                            <h1 class="page-title">E-Commerce Dashboard</h1>
+                            <p class="page-subtitle">Welcome back, Sarah! Here's what's happening with your store today.</p>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Action Buttons -->
+                    <div class="header-right">
+                        <div class="header-actions">
+                            <div class="user-menu">
+                                <div class="user-avatar">SA</div>
+                            </div>
+                            <button type="button" class="action-btn btn-secondary">
+                                <i class="bi bi-bell"></i>
+                            </button>
+                            <button type="button" class="action-btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Add Product
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Total Revenue</div>
+                        <div class="stat-icon bg-blue">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">$24,265</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> 12.5% from last week
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Orders</div>
+                        <div class="stat-icon bg-green">
+                            <i class="bi bi-cart-check"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">1,426</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> 8.2% from last week
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Customers</div>
+                        <div class="stat-icon bg-orange">
+                            <i class="bi bi-people"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">3,248</div>
+                    <div class="stat-change positive">
+                        <i class="bi bi-arrow-up"></i> 5.7% from last week
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Conversion Rate</div>
+                        <div class="stat-icon bg-purple">
+                            <i class="bi bi-graph-up"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">4.2%</div>
+                    <div class="stat-change negative">
+                        <i class="bi bi-arrow-down"></i> 1.3% from last week
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Revenue Overview</h2>
+                        <button class="action-btn btn-secondary">
+                            <i class="bi bi-filter"></i> Filter
+                        </button>
+                    </div>
+                    <div class="chart-placeholder">
+                        <i class="bi bi-bar-chart" style="font-size: 2rem;"></i>
+                        <span style="margin-left: 0.5rem;">Revenue Chart</span>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Traffic Sources</h2>
+                        <button class="action-btn btn-secondary">
+                            <i class="bi bi-three-dots"></i>
+                        </button>
+                    </div>
+                    <div class="chart-placeholder">
+                        <i class="bi bi-pie-chart" style="font-size: 2rem;"></i>
+                        <span style="margin-left: 0.5rem;">Traffic Chart</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tables Grid -->
+            <div class="tables-grid">
+                <div class="table-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Recent Orders</h2>
+                        <button class="action-btn btn-secondary">
+                            <i class="bi bi-arrow-right"></i> View All
+                        </button>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-bag"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Order #3245</div>
+                            <div class="product-category">Today, 10:24 AM</div>
+                        </div>
+                        <div class="product-stock high-stock">$145.99</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-bag"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Order #3244</div>
+                            <div class="product-category">Today, 9:12 AM</div>
+                        </div>
+                        <div class="product-stock high-stock">$89.50</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-bag"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Order #3243</div>
+                            <div class="product-category">Today, 8:47 AM</div>
+                        </div>
+                        <div class="product-stock high-stock">$215.00</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-bag"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Order #3242</div>
+                            <div class="product-category">Yesterday, 4:32 PM</div>
+                        </div>
+                        <div class="product-stock high-stock">$52.75</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-bag"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Order #3241</div>
+                            <div class="product-category">Yesterday, 2:18 PM</div>
+                        </div>
+                        <div class="product-stock high-stock">$178.99</div>
+                    </div>
+                </div>
+
+                <div class="table-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Popular Products</h2>
+                        <button class="action-btn btn-secondary">
+                            <i class="bi bi-arrow-right"></i> View All
+                        </button>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-watch"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Premium Watch</div>
+                            <div class="product-category">Accessories</div>
+                        </div>
+                        <div class="product-stock high-stock">42 in stock</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Smartphone X</div>
+                            <div class="product-category">Electronics</div>
+                        </div>
+                        <div class="product-stock medium-stock">18 in stock</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-earbuds"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Wireless Earbuds</div>
+                            <div class="product-category">Audio</div>
+                        </div>
+                        <div class="product-stock low-stock">7 in stock</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-bag"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Leather Backpack</div>
+                            <div class="product-category">Fashion</div>
+                        </div>
+                        <div class="product-stock high-stock">56 in stock</div>
+                    </div>
+                    
+                    <div class="product-row">
+                        <div class="product-img">
+                            <i class="bi bi-cup-hot"></i>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">Coffee Maker</div>
+                            <div class="product-category">Home</div>
+                        </div>
+                        <div class="product-stock medium-stock">12 in stock</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle sidebar on mobile
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        });
+        
+        // Simple JavaScript to demonstrate button functionality
+        document.querySelectorAll('.action-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if(this.querySelector('.bi-plus-circle')) {
+                    alert('Add Product feature would open here!');
+                } else if(this.querySelector('.bi-bell')) {
+                    alert('Notifications would open here!');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

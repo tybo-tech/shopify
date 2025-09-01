@@ -38,6 +38,8 @@ import { CategoryPickerComponent } from './products/category-picker/category-pic
 import { CatergoryDropDownComponent } from './company/catergory-drop-down/catergory-drop-down.component';
 import { CategoryManagerComponent } from './categories/category-manager/category-manager.component';
 import { AdminHeaderComponent } from './shared/admin-header/admin-header.component';
+import { AdminSidebarComponent } from './shared/admin-sidebar/admin-sidebar.component';
+import { AdminLayoutComponent } from './shared/admin-layout/admin-layout.component';
 
 @NgModule({
   imports: [CommonModule, RouterModule, AdminRoutingModule, ReactiveFormsModule, FormsModule],
@@ -76,7 +78,9 @@ import { AdminHeaderComponent } from './shared/admin-header/admin-header.compone
     CategoryPickerComponent,
     CatergoryDropDownComponent,
     CategoryManagerComponent,
-    AdminHeaderComponent
+    AdminHeaderComponent,
+    AdminSidebarComponent,
+    AdminLayoutComponent
   ],
 })
 export class AdminModule {}

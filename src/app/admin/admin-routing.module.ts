@@ -18,16 +18,17 @@ import { BrandComponent } from './shop/brand/brand.component';
 import { AddBrandComponent } from './shop/add-brand/add-brand.component';
 import { CategoryManagerComponent } from './categories/category-manager/category-manager.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { AdminLayoutComponent } from './shared/admin-layout/admin-layout.component';
 
 const routes: Routes = [
   {
     path: '',
-    component: AdminComponent,
+    component: AdminLayoutComponent,
     children: [
-      { path: '', component: DashboardComponent },
-      { path: 'list-products', component: ListProductsComponent },
-      { path: 'manage-categories',
-        component: CategoryManagerComponent },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'products', component: ListProductsComponent },
+      { path: 'manage-categories', component: CategoryManagerComponent },
       { path: 'add-product', component: AddProductComponent },
       { path: 'add-brand', component: AddBrandComponent },
       { path: 'settings', component: CompanyComponent },

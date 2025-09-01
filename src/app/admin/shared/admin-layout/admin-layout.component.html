@@ -1,0 +1,24 @@
+<!-- Admin Layout Component -->
+<div class="admin-layout"
+     [ngClass]="{
+       'layout-sidebar-collapsed': isSidebarCollapsed,
+       'layout-mobile': isMobile
+     }">
+
+  <!-- Sidebar -->
+  <app-admin-sidebar></app-admin-sidebar>
+
+  <!-- Main Content Area -->
+  <main class="admin-main">
+    <!-- Content Wrapper -->
+    <div class="admin-content">
+      <!-- Router Outlet for Page Content -->
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- Mobile Overlay -->
+  <div class="layout-overlay"
+       *ngIf="isMobile && !isSidebarCollapsed"
+       (click)="onOverlayClick()"></div>
+</div>

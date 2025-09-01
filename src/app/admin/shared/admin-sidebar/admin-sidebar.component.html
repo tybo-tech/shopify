@@ -1,0 +1,111 @@
+<!-- Admin Sidebar Component -->
+<aside class="admin-sidebar"
+       [ngClass]="{
+         'sidebar-collapsed': isCollapsed,
+         'sidebar-mobile': isMobile,
+         'sidebar-mobile-open': isMobile && !isCollapsed
+       }">
+
+  <!-- Professional Sidebar Header -->
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <i class="bi bi-gem"></i>
+      <span class="brand-text" *ngIf="!isCollapsed">ShopifyPro</span>
+    </div>
+
+    <!-- Enhanced Toggle Button -->
+    <button type="button"
+            class="sidebar-toggle"
+            (click)="toggleSidebar()"
+            aria-label="Toggle Sidebar"
+            [attr.aria-expanded]="!isCollapsed">
+      <i class="bi" [ngClass]="isCollapsed ? 'bi-arrow-right' : 'bi-arrow-left'"></i>
+    </button>
+  </div>
+
+  <!-- Sidebar Navigation -->
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <li class="nav-item"
+          *ngFor="let item of navigationItems"
+          [ngClass]="{
+            'nav-item-active': isActive(item),
+            'nav-item-disabled': item.disabled,
+            'nav-item-divider': item.divider,
+            'nav-item-expanded': hasChildren(item) && isExpanded(item)
+          }">
+
+        <!-- Divider -->
+        <div *ngIf="item.divider" class="nav-divider"></div>
+
+        <!-- Navigation Link -->
+        <a *ngIf="!item.divider"
+           class="nav-link"
+           [routerLink]="item.route"
+           [class.nav-parent]="hasChildren(item)"
+           (click)="onNavigationClick(item, $event)"
+           [attr.aria-expanded]="hasChildren(item) ? isExpanded(item) : null">
+
+          <!-- Icon -->
+          <span class="nav-icon">
+            <i [ngClass]="getIconClasses(item)"></i>
+          </span>
+
+          <!-- Label -->
+          <span class="nav-label" *ngIf="!isCollapsed">
+            {{ item.label }}
+          </span>
+
+          <!-- Badge -->
+          <span class="nav-badge-wrapper" *ngIf="!isCollapsed && getBadgeText(item)">
+            <span [ngClass]="getBadgeClasses(item)">
+              {{ getBadgeText(item) }}
+            </span>
+          </span>
+
+          <!-- Expand Arrow for parent items -->
+          <span class="nav-arrow" *ngIf="hasChildren(item) && !isCollapsed">
+            <i class="bi bi-chevron-down"
+               [ngClass]="{ 'arrow-expanded': isExpanded(item) }"></i>
+          </span>
+        </a>
+
+        <!-- Sub Navigation (Children) -->
+        <ul class="nav-subnav"
+            *ngIf="hasChildren(item) && isExpanded(item) && !isCollapsed"
+            [@slideDown]>
+          <li class="subnav-item"
+              *ngFor="let child of item.children"
+              [ngClass]="{ 'subnav-item-active': isActive(child) }">
+            <a class="subnav-link"
+               [routerLink]="child.route"
+               (click)="onNavigationClick(child, $event)">
+              <span class="subnav-icon">
+                <i [ngClass]="getIconClasses(child)"></i>
+              </span>
+              <span class="subnav-label">{{ child.label }}</span>
+              <span class="subnav-badge"
+                    *ngIf="getBadgeText(child)"
+                    [ngClass]="getBadgeClasses(child)">
+                {{ getBadgeText(child) }}
+              </span>
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Professional Sidebar Footer -->
+  <div class="sidebar-footer" *ngIf="!isCollapsed">
+    <div class="sidebar-info">
+      <small>© 2025 ShopifyPro Admin</small>
+      <small style="display: block; margin-top: 4px; opacity: 0.7;">Version 2.1.0</small>
+    </div>
+  </div>
+
+  <!-- Mobile Overlay -->
+  <div class="sidebar-overlay"
+       *ngIf="isMobile && !isCollapsed"
+       (click)="closeSidebar()"></div>
+</aside>
