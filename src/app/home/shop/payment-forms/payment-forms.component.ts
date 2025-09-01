@@ -15,6 +15,6 @@ export class PaymentFormsComponent {
     paymentCallbackUrl: '',
     paymentCancelledUrl: '',
   };
-  merchantId = '17194710';
-  merchantKey = 'tqcl4iesooa66';
+  merchantId = '';
+  merchantKey = '';
 }
