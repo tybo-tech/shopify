@@ -1,4 +1,3 @@
-@forward "tailwindcss";
 @forward "bootstrap-icons/font/bootstrap-icons.css";
 @forward "./assets/styles/common";
 @forward "./assets/styles/layout";
@@ -18,6 +17,7 @@
   --grey: #9b9b9b;
   --accent: #030747;
   --grey-light: #dfdede;
+  // --primary: #ee684c;
   --primary: #a78141;
   --info: #4d73f2;
   --info-white: #d7e1fc;
