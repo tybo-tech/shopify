@@ -1,0 +1,111 @@
+/* ---------- Page shell + alignment ---------- */
+:root {
+  /* header height for offset calculations */
+  --admin-header-h: 76px;
+  --page-max: 1200px;
+}
+
+.page-shell {
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+  margin-inline: auto;
+  max-width: var(--page-max);
+}
+
+/* Flex layout: main + right rail */
+.page-flex {
+  display: flex;
+  align-items: flex-start; /* keep headers, list, and rail aligned on top */
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* Left content grows, right rail is fixed width */
+.page-main {
+  flex: 1 1 auto;
+  min-width: 0; /* prevent overflow */
+}
+
+/* Right rail sticks under the header while scrolling .main */
+.page-rail {
+  width: 300px;
+  position: sticky;
+  top: calc(var(--admin-header-h) + 12px); /* sit just below header */
+}
+
+/* Rail visuals */
+.rail-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 1px 2px rgba(2, 6, 23, .06);
+}
+
+.rail-link {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  width: 100%;
+  padding: .625rem .75rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: .9rem;
+  color: #0f172a;
+  background: #fff;
+  border: 1px solid transparent;
+  transition: background .16s ease, box-shadow .2s ease, transform .16s ease;
+
+  i { font-size: 1rem; }
+
+  &:hover {
+    background: #f8fafc;
+    box-shadow: 0 6px 16px rgba(2, 6, 23, .08);
+    transform: translateY(-1px);
+  }
+
+  + .rail-link { margin-top: .5rem; }
+}
+
+/* ---------- Sticky header polish (uses your previous header styles) ---------- */
+/* Keep your existing .admin-header-sticky styles; only ensure height var: */
+.admin-header-sticky { --admin-header-h: 76px; } /* matches :root var */
+
+/* Optional tighter header on small screens */
+@media (max-width: 768px) {
+  :root { --admin-header-h: 68px; }
+  .page-flex { flex-direction: column; }
+  .page-rail { position: static; width: 100%; }
+}
+
+/* ---------- IMPORTANT: layout container rules ---------- */
+/* Ensure .main is the scrolling container and header lives inside it */
+.layout {
+  /* unchanged grid for sidebar + content */
+  display: grid;
+  grid-template-columns: 250px auto;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 100%;
+  }
+
+  main {
+    /* let .main be the scroller; remove extra top padding */
+    padding: 0 1.5rem 1.5rem;
+    position: relative;
+    overflow: hidden; /* fine; .main scrolls */
+  }
+
+  .main {
+    max-height: 94vh;
+    overflow: auto;      /* scroller */
+    padding-top: 0;      /* header is sticky now, no need to push down */
+    padding-bottom: 2rem !important;
+  }
+}
+
+/* (Optional) If your product list cards look flat, give them a subtle polish */
+.card-soft {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(2, 6, 23, .06);
+}

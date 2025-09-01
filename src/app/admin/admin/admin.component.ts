@@ -74,4 +74,19 @@ export class AdminComponent {
     this.loginService.logout();
     this.router.navigate(['/login']);
   }
+
+  getNavIcon(itemName: string): string {
+    const iconMap: { [key: string]: string } = {
+      'Products': 'bi-box-seam',
+      'Orders': 'bi-receipt',
+      'Customers': 'bi-people',
+      'Categories': 'bi-tags',
+      'Categories (New)': 'bi-tag',
+      'Brands': 'bi-award',
+      'Gallery': 'bi-images',
+      'Settings': 'bi-gear',
+      'Overview': 'bi-speedometer2'
+    };
+    return iconMap[itemName] || 'bi-circle';
+  }
 }

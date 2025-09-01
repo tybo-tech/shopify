@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { AdminRoutingModule } from './admin-routing.module';
 import { AdminComponent } from './admin/admin.component';
 import { ListProductsComponent } from './products/list-products/list-products.component';
@@ -36,9 +37,10 @@ import { ImageLinkManagerComponent } from './company/image-link-manager/image-li
 import { CategoryPickerComponent } from './products/category-picker/category-picker.component';
 import { CatergoryDropDownComponent } from './company/catergory-drop-down/catergory-drop-down.component';
 import { CategoryManagerComponent } from './categories/category-manager/category-manager.component';
+import { AdminHeaderComponent } from './shared/admin-header/admin-header.component';
 
 @NgModule({
-  imports: [CommonModule, AdminRoutingModule, ReactiveFormsModule, FormsModule],
+  imports: [CommonModule, RouterModule, AdminRoutingModule, ReactiveFormsModule, FormsModule],
   declarations: [
     AdminComponent,
     ListProductsComponent,
@@ -73,7 +75,8 @@ import { CategoryManagerComponent } from './categories/category-manager/category
     ImageLinkManagerComponent,
     CategoryPickerComponent,
     CatergoryDropDownComponent,
-    CategoryManagerComponent
+    CategoryManagerComponent,
+    AdminHeaderComponent
   ],
 })
 export class AdminModule {}

@@ -1,0 +1,68 @@
+<!-- Sticky page header (inside .main so sticky works with its scroll) -->
+<div class="admin-header-sticky">
+  <div class="admin-header">
+    <div class="header-content">
+      <!-- LEFT: breadcrumbs + title -->
+      <div class="header-left">
+        <nav class="breadcrumb-nav" *ngIf="breadcrumbs?.length">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"
+                *ngFor="let item of breadcrumbs"
+                [ngClass]="{ 'active': item.active }">
+              <a *ngIf="item.route && !item.active" [routerLink]="item.route">{{ item.label }}</a>
+              <span *ngIf="!item.route || item.active">{{ item.label }}</span>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="title-section">
+          <h1 class="page-title m-0">Products</h1>
+          <p class="page-subtitle m-0">Manage your product inventory and catalog</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: header actions -->
+      <div class="header-right" *ngIf="actions?.length">
+        <div class="header-actions">
+          <button *ngFor="let action of actions"
+                  class="action-btn"
+                  [ngClass]="'btn-' + (action.type || 'primary')"
+                  [routerLink]="action.route"
+                  (click)="executeAction(action)">
+            <i *ngIf="action.icon" [ngClass]="action.icon"></i>
+            {{ action.label }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Page body: main list + right rail (flex) -->
+<div class="page-shell">
+  <div class="page-flex">
+    <section class="page-main">
+      <!-- your list/card grid goes here -->
+      <ng-content></ng-content>
+      <!-- or keep your existing product list markup -->
+    </section>
+
+    <aside class="page-rail">
+      <!-- Right actions -->
+      <div class="rail-card">
+        <button class="rail-link" (click)="onAdd()">
+          <i class="bi bi-plus-lg"></i>
+          Add Product
+        </button>
+        <button class="rail-link" (click)="onImport()">
+          <i class="bi bi-cloud-arrow-down"></i>
+          Import Products
+        </button>
+        <button class="rail-link" (click)="onExport()">
+          <i class="bi bi-cloud-arrow-up"></i>
+          Export Products
+        </button>
+      </div>
+    </aside>
+  </div>
+</div>

@@ -4,6 +4,7 @@ import { Products, initProducts } from 'src/schema';
 import { CrudService } from 'src/services/CrudService.ts/CrudService';
 import { ProductService } from 'src/services/ProductService';
 import { IListItem } from 'src/utils.models';
+import { BreadcrumbItem, HeaderAction } from '../../shared/admin-header/admin-header.component';
 
 @Component({
     selector: 'app-list-products',
@@ -13,6 +14,34 @@ import { IListItem } from 'src/utils.models';
 })
 export class ListProductsComponent {
   items?: IListItem<Products>[];
+
+  // Header configuration for Products page
+  breadcrumbs: BreadcrumbItem[] = [
+    { label: 'Admin', route: '/admin' },
+    { label: 'Products', active: true }
+  ];
+
+  headerActions: HeaderAction[] = [
+    {
+      label: 'Add Product',
+      icon: 'bi-plus-lg',
+      type: 'primary',
+      route: '/admin/add-product'
+    },
+    {
+      label: 'Import Products',
+      icon: 'bi-upload',
+      type: 'secondary',
+      action: () => this.importProducts()
+    },
+    {
+      label: 'Export Products',
+      icon: 'bi-download',
+      type: 'secondary',
+      action: () => this.exportProducts()
+    }
+  ];
+
   constructor(
     private productService: ProductService,
     private crud: CrudService
@@ -23,7 +52,7 @@ export class ListProductsComponent {
           crud.list('categories').subscribe((categories) => {
             this.items = HelperClass.fromProductsToList(data,categories || []);
           })
-      
+
         }
       },
       (error) => {
@@ -39,5 +68,15 @@ export class ListProductsComponent {
   }
   deleteEVent(event: IListItem<Products>) {
     this.crud.delete('products', Number(event.id));
+  }
+
+  importProducts(): void {
+    console.log('Import products functionality');
+    // Implement import logic here
+  }
+
+  exportProducts(): void {
+    console.log('Export products functionality');
+    // Implement export logic here
   }
 }

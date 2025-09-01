@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Interface - Responsive Test</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+
+        .test-container {
+            padding: 20px;
+            background: #f1f5f9;
+            min-height: 100vh;
+        }
+
+        .test-header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .test-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .breakpoint-info {
+            background: #3b82f6;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .dimension-display {
+            background: #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .breakpoint-info { background: #ef4444; }
+            .breakpoint-info::before { content: "📱 Mobile: "; }
+        }
+
+        /* Tablet */
+        @media (min-width: 769px) and (max-width: 1023px) {
+            .breakpoint-info { background: #f59e0b; }
+            .breakpoint-info::before { content: "📱 Tablet: "; }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            .breakpoint-info { background: #10b981; }
+            .breakpoint-info::before { content: "🖥️ Desktop: "; }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>Admin Interface Responsive Test</h1>
+            <p>Test the admin interface at different screen sizes to ensure responsiveness.</p>
+        </div>
+
+        <div class="test-grid">
+            <div class="test-card">
+                <div class="breakpoint-info">Current Breakpoint</div>
+                <h3>Screen Information</h3>
+                <div class="dimension-display">
+                    Width: <span id="width">-</span>px<br>
+                    Height: <span id="height">-</span>px<br>
+                    Device Pixel Ratio: <span id="dpr">-</span>
+                </div>
+            </div>
+
+            <div class="test-card">
+                <h3>Breakpoint Guidelines</h3>
+                <ul style="margin-left: 20px; color: #64748b;">
+                    <li><strong>Mobile:</strong> ≤ 768px</li>
+                    <li><strong>Tablet:</strong> 769px - 1023px</li>
+                    <li><strong>Desktop:</strong> ≥ 1024px</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 14px; color: #64748b;">
+                    The admin sidebar will be hidden on mobile/tablet and shown via hamburger menu.
+                </p>
+            </div>
+
+            <div class="test-card">
+                <h3>Quick Links</h3>
+                <div style="display: flex; flex-direction: column; gap: 10px;">
+                    <a href="http://localhost:4200/admin"
+                       style="background: #3b82f6; color: white; padding: 10px 15px; border-radius: 6px; text-decoration: none; text-align: center;">
+                        🚀 Open Admin Interface
+                    </a>
+                    <a href="http://localhost:4200"
+                       style="background: #64748b; color: white; padding: 10px 15px; border-radius: 6px; text-decoration: none; text-align: center;">
+                        🏠 Open Main Site
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateDimensions() {
+            document.getElementById('width').textContent = window.innerWidth;
+            document.getElementById('height').textContent = window.innerHeight;
+            document.getElementById('dpr').textContent = window.devicePixelRatio || 1;
+        }
+
+        updateDimensions();
+        window.addEventListener('resize', updateDimensions);
+    </script>
+</body>
+</html>

@@ -1,9 +1,12 @@
-<div class="form form-card w-600 mb-2">
-  <div class="d-flex-between mb-2">
-    <h3>Products</h3>
-    <a routerLink="/admin/add-product" class="button w-fit">Add product</a>
-  </div>
+<!-- Admin Header Component -->
+<app-admin-header
+  title="Products"
+  subtitle="Manage your product inventory and catalog"
+  [breadcrumbs]="breadcrumbs"
+  [actions]="headerActions">
+</app-admin-header>
 
+<div class="form form-card w-600 mb-2">
   <app-list-view
     *ngIf="items"
     [items]="items"

@@ -1,1 +1,64 @@
-<p>dashboard works!</p>
+<!-- Admin Header Component in Action -->
+<app-admin-header
+  title="Dashboard"
+  subtitle="Welcome back! Here's what's happening with your store."
+  [breadcrumbs]="breadcrumbs"
+  [actions]="headerActions">
+</app-admin-header>
+
+<!-- Dashboard Content -->
+<div class="dashboard-content">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-box-seam"></i>
+      </div>
+      <div class="stat-info">
+        <h3>1,234</h3>
+        <p>Total Products</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-cart3"></i>
+      </div>
+      <div class="stat-info">
+        <h3>56</h3>
+        <p>Pending Orders</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-people"></i>
+      </div>
+      <div class="stat-info">
+        <h3>890</h3>
+        <p>Total Customers</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">
+        <i class="bi bi-currency-dollar"></i>
+      </div>
+      <div class="stat-info">
+        <h3>$12,345</h3>
+        <p>Monthly Revenue</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-widgets">
+    <div class="widget">
+      <h3>Recent Orders</h3>
+      <p>Order management and tracking</p>
+    </div>
+
+    <div class="widget">
+      <h3>Quick Actions</h3>
+      <p>Common administrative tasks</p>
+    </div>
+  </div>
+</div>

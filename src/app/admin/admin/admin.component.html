@@ -1,46 +1,136 @@
-<div class="admin">
-  <div class="d-flex nav">
-    <a
-      *ngFor="let item of list"
-      [routerLink]="item.link"
-      [routerLinkActiveOptions]="{ exact: true }"
-      routerLinkActive="router-link-active"
-    >
-      {{ item.name }}
-    </a>
-    <a (click)="logout()">Logout</a>
-  </div>
+<!-- Professional Admin Layout -->
+<div class="admin-layout">
+  <!-- Desktop Sidebar Navigation -->
+  <aside class="sidebar">
+    <!-- Brand Header -->
+    <div class="brand-header">
+      <div class="brand-logo">
+        <i class="bi bi-shop"></i>
+      </div>
+      <div class="brand-info">
+        <h1 class="brand-title">Admin</h1>
+        <span class="brand-subtitle">Control Panel</span>
+      </div>
+    </div>
 
-  <div class="main">
-    <div class="top-bar">
-      <i class="bi bi-list" (click)="toggle()"></i>
+    <!-- Navigation Menu -->
+    <nav class="navigation">
+      <div class="nav-section">
+        <span class="nav-section-title">NAVIGATION</span>
+        <div class="nav-items">
+          <a
+            *ngFor="let item of list"
+            [routerLink]="item.link"
+            [routerLinkActiveOptions]="{ exact: true }"
+            routerLinkActive="nav-item-active"
+            class="nav-item"
+          >
+            <i class="nav-icon bi" [ngClass]="getNavIcon(item.name)"></i>
+            <span class="nav-text">{{ item.name }}</span>
+          </a>
+        </div>
+      </div>
 
-      <div class="items" [ngClass]="menuClasses">
-        <a  (click)="toggle()"
+      <!-- User Actions -->
+      <div class="nav-footer">
+        <div class="user-info">
+          <div class="user-avatar">
+            <i class="bi bi-person-circle"></i>
+          </div>
+          <div class="user-details">
+            <span class="user-name">Administrator</span>
+            <span class="user-role">Admin User</span>
+          </div>
+        </div>
+        <button class="logout-btn" (click)="logout()" title="Logout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Log out</span>
+        </button>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="mobile-menu-btn" (click)="toggle()">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="mobile-brand">
+        <i class="bi bi-shop"></i>
+        <span>Admin Panel</span>
+      </div>
+      <div class="mobile-actions">
+        <button class="mobile-action-btn">
+          <i class="bi bi-bell"></i>
+        </button>
+        <button class="mobile-action-btn">
+          <i class="bi bi-person-circle"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Router Outlet Content -->
+    <div class="content-body">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- Mobile Overlay Menu -->
+  <div class="mobile-overlay" [class.active]="menuClasses.includes('open')" (click)="toggle()">
+    <nav class="mobile-nav" (click)="$event.stopPropagation()">
+      <div class="mobile-nav-header">
+        <div class="mobile-brand-full">
+          <i class="bi bi-shop"></i>
+          <span>Admin Panel</span>
+        </div>
+        <button class="mobile-close-btn" (click)="toggle()">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <div class="mobile-nav-items">
+        <a
           *ngFor="let item of list"
           [routerLink]="item.link"
           [routerLinkActiveOptions]="{ exact: true }"
-          routerLinkActive="router-link-active"
+          routerLinkActive="mobile-nav-item-active"
+          class="mobile-nav-item"
+          (click)="toggle()"
         >
-          {{ item.name }}
+          <i class="bi" [ngClass]="getNavIcon(item.name)"></i>
+          <span>{{ item.name }}</span>
         </a>
-        <a (click)="logout()">Logout</a>
+
+        <button class="mobile-nav-item logout" (click)="logout()">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Log out</span>
+        </button>
       </div>
-    </div>
-    <router-outlet></router-outlet>
+    </nav>
   </div>
 </div>
 
-<div class="loader d-flex fixed" *ngIf="ux?.loading">
-  <img src="https://store.tybo.co.za/files/loader.gif" alt="" />
-  <p class="pulse">Please wait...</p>
+<!-- Loading Overlay -->
+<div class="loading-overlay" *ngIf="ux?.loading">
+  <div class="loading-content">
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+    </div>
+    <p class="loading-text">Please wait...</p>
+  </div>
 </div>
 
-<div
-  class="toast fixed slide-from-top"
-  *ngIf="ux?.message"
-  style="animation-duration: 0.4s"
->
-  <div><i class="bi bi-info-circle-fill"></i> {{ ux?.message }}</div>
-  <i (click)="closeToast()" class="bi bi-x-lg pointer"></i>
+<!-- Toast Notification -->
+<div class="toast-notification" *ngIf="ux?.message">
+  <div class="toast-content">
+    <div class="toast-icon">
+      <i class="bi bi-info-circle-fill"></i>
+    </div>
+    <div class="toast-message">{{ ux?.message }}</div>
+    <button class="toast-close" (click)="closeToast()">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
 </div>
