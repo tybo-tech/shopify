@@ -1,0 +1,15 @@
+<div class="slider" *ngIf="slider">
+  <div class="arrows">
+    <div class="arrow left" (click)="prevSlide()">
+      <i class="bi bi-chevron-left"></i>
+    </div>
+    <div class="arrow right" (click)="nextSlide()">
+      <i class="bi bi-chevron-right"></i>
+    </div>
+  </div>
+  <div class="image-container">
+    <a [href]="slider.alt">
+      <img [src]="slider.url" class="fade-in" *ngIf="slider.url" [alt]="slider.alt" />
+    </a>
+  </div>
+</div>

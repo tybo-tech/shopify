@@ -1,0 +1,8 @@
+<a
+  *ngIf="
+    settings && settings['Button Text']?.value && settings['Button Link']?.value
+  "
+  [routerLink]="settings['Button Link'].value"
+  class="button mt-2 w-fit"
+  >{{ settings["Button Text"].value }}</a
+>

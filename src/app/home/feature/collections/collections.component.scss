@@ -1,0 +1,15 @@
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+@media screen and (max-width: 600px) {
+  .category-grid {
+    grid-template-columns: 100%;
+  }
+}
+section{
+  background: rgb(255, 255, 255);
+  padding: 2rem 0;
+}

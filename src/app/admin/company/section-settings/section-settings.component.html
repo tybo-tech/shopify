@@ -1,0 +1,51 @@
+<div class="update-section fixed" *ngIf="section">
+  <div class="form form-card">
+    <div class="spaced mb-3">
+      <h4 class="m-0">{{section.type | titlecase}} Settings</h4>
+      <!-- Close -->
+      <i class="bi bi-x pointer" (click)="onClose.emit()"></i>
+    </div>
+
+    <div *ngFor="let input of section?.inputs">
+      <ng-container *ngIf="section.settings[input.name]">
+        <label [attr.for]="input.name" [attr.id]="input.name + 'Label'">{{ input.name }}</label>
+
+        <ng-container [ngSwitch]="input.type">
+          <input
+            *ngSwitchCase="'text'"
+            type="text"
+            [(ngModel)]="section.settings[input.name].value"
+          />
+          <app-upload-input *ngSwitchCase="'image'" imageKey="value" [parentItem]="section.settings[input.name]" />
+          <app-slider-settings [inputConfig]="input" [section]="section" *ngSwitchCase="'slides'"/>
+          <app-image-link-manager [inputConfig]="input" [section]="section" *ngSwitchCase="'image-links'"/>
+          <app-catergory-drop-down [inputConfig]="input" [section]="section" *ngSwitchCase="'catergory'"/>
+          <input
+            *ngSwitchCase="'color'"
+            type="color"
+            [(ngModel)]="section.settings[input.name].value"
+            [style]="{
+              padding: 0,
+              width: '2rem',
+              height: '2rem',
+              border: 'none',
+              outline: 'none',
+              cursor: 'pointer',
+              borderRadius: '4px',
+              boxShadow: '0 0 4px rgba(0, 0, 0, 0.1)'
+            }"
+          />
+          <textarea
+            *ngSwitchCase="'textarea'"
+            [(ngModel)]="section.settings[input.name].value"
+          ></textarea>
+          <input
+            type="text"
+            *ngSwitchDefault
+            [(ngModel)]="section.settings[input.name].value"
+          />
+        </ng-container>
+      </ng-container>
+    </div>
+  </div>
+</div>

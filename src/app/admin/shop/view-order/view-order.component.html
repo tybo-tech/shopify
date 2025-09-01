@@ -1,0 +1,113 @@
+<!-- order-summary.component.html -->
+<div class="order-summary" *ngIf="order && order.items">
+  <h3 class="heading">Order Summary
+
+    <span>{{order.order_no}}</span>
+  </h3>
+  <ng-container >
+    <div class="actions">
+      <ng-container *ngFor="let item of basicInfo">
+        <h4 class="space-between d-flex" [ngSwitch]="item.label">
+          {{ item.label }}
+
+          <span *ngSwitchCase="'Date placed'">
+            <span>{{ item.value | date }}</span>
+          </span>
+          <span *ngSwitchCase="'Status'">
+            <select (change)="update()" [(ngModel)]="order.status">
+              <option [value]="o" *ngFor="let o of order_statuses_list">
+                {{ o }}
+              </option>
+            </select>
+          </span>
+          <span *ngSwitchDefault>
+            <span>{{ item.value }}</span>
+          </span>
+        </h4>
+      </ng-container>
+    </div>
+
+    <div class="items p-1">
+      <div *ngFor="let item of order.items">
+        <!-- Assuming 'app-admin-cart-items' is a component for displaying cart items -->
+        <app-admin-cart-items
+          [item]="item"
+          [cartHelper]="cartHelper"
+        ></app-admin-cart-items>
+      </div>
+    </div>
+    <div class="actions">
+      <h4 class="space-between d-flex">
+        Pay method
+        <span>{{ order.payment_method }}</span>
+      </h4>
+      <h4 class="space-between d-flex">
+        Pay status
+        <span>{{ order.payment_status || "----" }}</span>
+      </h4>
+      <h4 class="space-between d-flex">
+        Delivery/Shipping
+        <span>{{ "100" | currency : "R" }}</span>
+      </h4>
+
+      <h4 class="space-between d-flex">
+        Items Total
+        <span>{{ order.metadata.items_total | currency : "R" }}</span>
+      </h4>
+      <h4 class="space-between d-flex">
+        Total
+        <span
+          ><b>{{
+            Number(order.metadata.items_total) + 100 | currency : "R"
+          }}</b></span
+        >
+      </h4>
+    </div>
+    <div class="actions">
+      <b>Customer Details</b>
+      <br />
+      <h4
+        class="space-between d-flex"
+        *ngFor="let item of customerDetailsArray"
+      >
+        {{ item.label }}
+        <span>
+          {{ item.value }}
+        </span>
+      </h4>
+      <br />
+      <br />
+      <b>Delivery Information</b>
+      <br />
+      <h4 class="space-between d-flex" *ngFor="let item of deliveryInfoArray">
+        {{ item.label }}
+        <span>
+          {{ item.value }}
+        </span>
+      </h4>
+      <br />
+      <h4>
+        {{ order.metadata.customer.address_line_1 }}
+        {{ order.metadata.customer.address_line_2 }},
+        {{ order.metadata.customer.city }},
+        {{ order.metadata.customer.address }}
+      </h4>
+    </div>
+  </ng-container>
+
+  
+  <div
+  class="tracking"
+  *ngIf="order && order.metadata.statuses && order.metadata.statuses.length"
+>
+  <h5 *ngFor="let item of order.metadata.statuses">
+    {{ item.status }}
+
+    <span>
+      {{ item.date | date }} {{ item.date | date: "shortTime"}}
+    </span>
+
+    <span class="notes" *ngIf="item.notes"> item.notes </span>
+  </h5>
+</div>
+</div>

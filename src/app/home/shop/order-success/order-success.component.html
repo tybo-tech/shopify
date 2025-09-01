@@ -1,0 +1,41 @@
+<div class="order-success-container" *ngIf="order && company">
+  <div class="modal">
+    <div class="icon-wrapper">
+      <i class="bi bi-check-circle-fill success-icon"></i>
+    </div>
+    <h2 class="headline">Your Order Has Been Placed!</h2>
+
+    <p class="subtext">
+      Thank you for your purchase. Below are your payment and processing details.
+    </p>
+
+    <div class="order-details">
+      <div class="payment-info" *ngIf="order.payment_method === 'tranfer'">
+        <h3 class="section-title">Payment Information</h3>
+        <ul>
+          <li><strong>Bank Name:</strong> {{ company.metadata.cashTransferBank }}</li>
+          <li><strong>Account Number:</strong> {{ company.metadata.cashTransferAccount }}</li>
+          <li><strong>Account Holder:</strong> {{ company.metadata.cashTransferAccountName }}</li>
+          <li>
+            <p>
+              Please send proof of payment to
+              <strong>{{ company.email }}</strong> for order confirmation.
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <app-order-summary [order]="order" />
+
+      <p
+        class="processing-note"
+        *ngIf="company.metadata.enableProcessingTime && company.metadata.processingTime"
+        [innerHTML]="company.metadata.processingTime"
+      ></p>
+    </div>
+
+    <div class="additional-actions">
+      <a [routerLink]="['/track', order.id]" class="track-button">Track Your Order</a>
+    </div>
+  </div>
+</div>

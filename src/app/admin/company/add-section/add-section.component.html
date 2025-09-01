@@ -1,0 +1,11 @@
+<div class="overlay fixed" *ngIf="page">
+  <div class="form form-card mb-2">
+    <h4 class="mb-2">Add a section</h4>
+    <div class="sections grid-3">
+      <div class="section" *ngFor="let section of sectionsTypes; let i = index" (click)="addSection(section)">
+       <img [src]="section.image" alt="">
+       <p>{{section.name}}</p>
+      </div>
+    </div>
+  </div>
+</div>

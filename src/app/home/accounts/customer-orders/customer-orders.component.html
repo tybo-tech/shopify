@@ -1,0 +1,38 @@
+<div class="orders-list" *ngIf="orders && orders.length">
+  <div class="order-item" *ngFor="let order of orders">
+    <div class="image">
+      <img [src]="order.items[0].productImage" alt="Product Image" />
+    </div>
+    <div class="details">
+      <h4>
+        {{ order.order_no || "ORD-" + order.id }}
+      </h4>
+      <p class="options">
+        <i class="bi bi-calendar-check"></i>
+        <span> {{ order.created_at | date }} </span>
+      </p>
+      <p class="status">
+        {{ order.status }}
+      </p>
+      <div class="d-flex">
+        <p>
+          <strong> {{ order.total_price | currency : "R" }}</strong>
+        </p>
+        <a [routerLink]="['/track', order.id]">Track</a>
+      </div>
+    </div>
+  </div>
+</div>
+<div *ngIf="orders && !orders.length">
+  <div class="mt-2 mb-2">
+    <br />
+    <br />
+    <br />
+  </div>
+  <app-empty-state
+    [emptyStateButtonBody]="emptyStateButtonBody"
+    [emptyStateButtonText]="emptyStateButtonText"
+    [emptyStateButtonTitle]="emptyStateButtonTitle"
+    [emptyStateUrl]="emptyStateUrl"
+  />
+</div>

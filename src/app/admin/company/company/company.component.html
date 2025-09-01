@@ -1,0 +1,328 @@
+<div class="update-product" *ngIf="company && company.metadata">
+  <br />
+
+  <div class="form form-card mb-2">
+    <h3 class="mb-2">Company info</h3>
+    <div class="grid-2 align-center">
+      <app-upload-input [parentItem]="company" imageKey="logo" />
+      <app-nav-settings (onSave)="company = $event;save()" [company]="company" />
+    </div>
+    <div class="mb-1"></div>
+    <label for="">Name</label>
+    <input type="text" [(ngModel)]="company.name" />
+    <label for="">Email</label>
+    <input type="text" [(ngModel)]="company.email" />
+    <label for="">No Reply Email</label>
+    <input type="text" [(ngModel)]="company.metadata.noReplyEmail" />
+    <label for="">Website Url</label>
+    <input type="text" [(ngModel)]="company.metadata.webUrl" />
+    <label for="">Secure email endpoint</label>
+    <input type="text" [(ngModel)]="company.metadata.emailApiEndPoint" />
+    <label for="">Phone</label>
+    <input type="text" [(ngModel)]="company.phone" />
+    <label for="">Address</label>
+    <textarea type="text" [(ngModel)]="company.address"></textarea>
+    <br />
+    <br />
+    <hr />
+    <br />
+    <label for="">Order number prefix</label>
+    <input
+      type="text"
+      [(ngModel)]="company.metadata.orderPrefix"
+      placeholder="e.g. ORD  ... ORD-1, ORD-2"
+    />
+    <div class="d-flex gap-sm">
+      <input
+        id="enableProcessingTime"
+        class="m-0 w-fit"
+        type="checkbox"
+        [(ngModel)]="company.metadata.enableProcessingTime"
+      />
+      <label class="w-100 m-0" for="enableProcessingTime"
+        >Enable Order processing time</label
+      >
+    </div>
+    <ng-container *ngIf="company.metadata.enableProcessingTime">
+      <div class="mt-1"></div>
+      <label for="">Order processing time messagage </label>
+      <textarea
+        type="text"
+        [(ngModel)]="company.metadata.processingTime"
+      ></textarea>
+    </ng-container>
+    <br />
+    <br />
+    <hr />
+    <br />
+    <h4>Socials</h4>
+
+    <label for="">Facebook</label>
+    <input type="text" [(ngModel)]="company.facebook" />
+
+    <label for="">Tiktok</label>
+    <input type="text" [(ngModel)]="company.tiktok" />
+
+    <label for="">Instagram</label>
+    <input type="text" [(ngModel)]="company.instagram" />
+
+    <label for="">Twitter</label>
+    <input type="text" [(ngModel)]="company.twitter" />
+    <br />
+    <br />
+    <hr />
+    <br />
+    <label for="">Use weight for shipping?</label>
+    <select [(ngModel)]="company.metadata.useWeight">
+      <option value="Yes">Yes</option>
+      <option value="No">No</option>
+    </select>
+    <br />
+    <hr />
+    <br />
+
+    <h5 class="mb-1 d-flex-between">
+      Delivery Fees
+      <a (click)="addOptionType()">Add</a>
+    </h5>
+    <table class="options-table" *ngIf="company.metadata.deliveryFeesTypes">
+      <tr>
+        <th>Name</th>
+        <th>Price (Rands)</th>
+        <td></td>
+      </tr>
+      <tr
+        *ngFor="let item of company.metadata.deliveryFeesTypes; let i = index"
+      >
+        <td>
+          <input
+            type="text"
+            placeholder="Option name"
+            [(ngModel)]="item.name"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            placeholder="Option name"
+            [(ngModel)]="item.price"
+          />
+        </td>
+        <td>
+          <i
+            class="bi bi-trash"
+            (click)="company.metadata.deliveryFeesTypes.splice(i, 1)"
+          ></i>
+        </td>
+      </tr>
+    </table>
+
+    <!-- <h5 class="mb-1 d-flex-between">
+      Delivery Fees
+      <a (click)="addOption()">Add range</a>
+    </h5>
+    <table class="options-table">
+      <tr>
+        <th>Min weight</th>
+        <th>Max</th>
+        <th>Val (Rands)</th>
+      </tr>
+      <tr *ngFor="let item of company.metadata.deliveryFees; let i = index">
+        <td>
+          <input
+            type="number"
+            placeholder="Option name"
+            [(ngModel)]="item.min"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            placeholder="Option name"
+            [(ngModel)]="item.max"
+          />
+        </td>
+        <td>
+          <input
+            type="number"
+            placeholder="Option name"
+            [(ngModel)]="item.value"
+          />
+          <i class="bi bi-trash delete" (click)="delete('deliveryFees',i)"></i>
+        </td>
+      </tr>
+    </table> -->
+    <br />
+    <br />
+    <hr />
+    <!-- <br />
+    <h5 class="mb-1 d-flex-between">
+      Product variations
+      <a (click)="addVariation()">Add variation</a>
+    </h5>
+    <table class="options-table">
+      <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th>Default val</th>
+      </tr>
+      <tr *ngFor="let item of company.metadata.varations; let i = index">
+        <td>
+          <input
+            type="search"
+            placeholder="variation name"
+            [(ngModel)]="item.name"
+          />
+        </td>
+        <td>
+          <select type="text" placeholder="Option name" [(ngModel)]="item.type">
+            <option value="">--Type--</option>
+            <option [value]="item" *ngFor="let item of VARIATION_TYPES">
+              {{ item }}
+            </option>
+          </select>
+        </td>
+        <td>
+          <input
+            type="search"
+            placeholder="Default Value"
+            [(ngModel)]="item.value"
+          />
+          <i class="bi bi-trash delete" (click)="delete('varations',i)"></i>
+        </td>
+      </tr>
+    </table> -->
+  </div>
+
+  <div class="form form-card mb-2">
+    <h3 class="mb-1">Payment options</h3>
+    <div class="d-flex gap-sm">
+      <input
+        id="enablePayfast"
+        class="m-0 w-fit"
+        type="checkbox"
+        [(ngModel)]="company.metadata.enablePayfast"
+      />
+      <label class="w-100 m-0" for="enablePayfast">Enable Payfast</label>
+    </div>
+    <div class="d-flex gap-sm">
+      <input
+        id="enableYoco"
+        class="m-0 w-fit"
+        type="checkbox"
+        [(ngModel)]="company.metadata.enableYoco"
+      />
+      <label class="w-100 m-0" for="enableYoco">Enable Yoco</label>
+    </div>
+
+    <div class="d-flex gap-sm">
+      <input
+        id="enableCashTransfer"
+        class="m-0 w-fit"
+        type="checkbox"
+        [(ngModel)]="company.metadata.enableCashTransfer"
+      />
+      <label class="w-100 m-0" for="enableCashTransfer"
+        >Enable Cash Transfer</label
+      >
+    </div>
+    <div class="d-flex gap-sm">
+      <input
+        id="enableDemoMode"
+        class="m-0 w-fit"
+        type="checkbox"
+        [(ngModel)]="company.metadata.enableDemoMode"
+      />
+      <label class="w-100 m-0 text-danger" for="enableDemoMode"
+        ><b>Demo mode?</b></label
+      >
+    </div>
+
+    <br />
+    <br />
+    <br />
+    <ng-container *ngIf="company.metadata.enablePayfast">
+      <hr />
+      <h4 class="mt-2 mb-1">Payfast</h4>
+      <label for="">Merchant ID</label>
+      <input type="text" [(ngModel)]="company.metadata.payFastMerchantId" />
+      <label for="">Merchant Key</label>
+      <input type="text" [(ngModel)]="company.metadata.payFastMerchantKey" />
+    </ng-container>
+
+    <ng-container *ngIf="company.metadata.enableYoco">
+      <hr />
+      <h4 class="mt-2 mb-1">Yoco</h4>
+      <label for="">YOCO LIVE Key</label>
+      <input type="text" [(ngModel)]="company.metadata.yocoPaymentKeyLive" />
+      <label for="">YOCO Sandbox Key</label>
+      <input type="text" [(ngModel)]="company.metadata.yocoPaymentKeySandBox" />
+    </ng-container>
+
+    <ng-container *ngIf="company.metadata.enableCashTransfer">
+      <hr />
+      <h4 class="mt-2 mb-1">Cash Transfer</h4>
+      <label for="">Bank</label>
+      <input type="text" [(ngModel)]="company.metadata.cashTransferBank" />
+      <label for="">Account number</label>
+      <input type="text" [(ngModel)]="company.metadata.cashTransferAccount" />
+      <label for="">Branch code</label>
+      <input type="text" [(ngModel)]="company.metadata.cashTransferBranch" />
+      <label for="">Acount Type</label>
+      <input
+        type="text"
+        [(ngModel)]="company.metadata.cashTransferAccountType"
+      />
+      <label for="">Acount Holder</label>
+      <input
+        type="text"
+        [(ngModel)]="company.metadata.cashTransferAccountName"
+      />
+    </ng-container>
+  </div>
+
+  <div class="form form-card mb-2">
+    <h3 class="mb-2">Pages</h3>
+    <div class="images">
+      <div
+        class="mb-1"
+        *ngFor="let page of company.metadata.pages; let i = index"
+      >
+        <div class="d-flex-between gap-1">
+          <div class="">
+            <input
+              class="m-0"
+              type="search"
+              (input)="getSlug(page)"
+              [(ngModel)]="page.name"
+              placeholder="Page name"
+            />
+            <div style="display: flex; gap: 1rem" class="d-flex gap-3">
+              <a
+                [routerLink]="['/admin/page-settings', page.id]"
+                class="text-info text-small"
+                >Page settings</a
+              >
+              <a
+                *ngIf="i > 0"
+                (click)="moveUp(i)"
+                class="text-info text-small"
+                class="text-info text-small"
+                >Move up</a
+              >
+            </div>
+          </div>
+          <i
+            (click)="company.metadata.pages?.splice(i, 1)"
+            class="bi bi-trash"
+          ></i>
+        </div>
+      </div>
+      <!-- <app-upload-input [parentItem]="{image:''}" imageKey="image" /> -->
+      <button class="dark" (click)="add()">Add page</button>
+    </div>
+
+    <div class="mb-1"></div>
+    <button (click)="save()">Update</button>
+  </div>
+</div>

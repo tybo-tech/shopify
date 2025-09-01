@@ -1,0 +1,15 @@
+<img
+  *ngIf="settings && settings['Image'] && settings['Image'].value"
+  [style.width]="settings['Pc Image Width'].value"
+  [src]="settings['Image'].value"
+  class="pc-only scale-in"
+  [alt]="settings['Image desctption']"
+/>
+
+
+<img
+  *ngIf="settings && settings['Image'] && settings['Image'].value"
+  [style.width]="settings['Phone Image Width'].value"
+  [src]="settings['Image'].value"  [alt]="settings['Image desctption']"
+  class="phone-only scale-in"
+/>

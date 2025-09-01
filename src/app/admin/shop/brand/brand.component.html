@@ -1,0 +1,18 @@
+<div class="update-product" *ngIf="item">
+    <div class="grid-2">
+      <div class="form form-card">
+        <h3 class="mb-2">Update brand</h3>
+        <label for="">Name</label>
+        <input type="text" [(ngModel)]="item.name" />
+
+  
+        <label for="">Image</label>
+        <app-upload-input [parentItem]="item" imageKey="image_url" />
+  
+        
+        <button (click)="save()">Save</button>
+      </div>
+     
+    </div>
+  </div>
+  

@@ -1,0 +1,15 @@
+<div class="form form-card w-600 mb-2">
+    <div class="d-flex-between mb-2">
+      <h3 class="capitalize">{{ headings.plural }}</h3>
+      <a *ngIf="addLink" [routerLink]="addLink" class="button w-fit"
+        >Add {{ headings.singlar }}</a
+      >
+    </div>
+  
+    <app-list-view
+      *ngIf="items"
+      [items]="items"
+      (deleteEVent)="deleteEVent($event)"
+    ></app-list-view>
+  </div>
+  

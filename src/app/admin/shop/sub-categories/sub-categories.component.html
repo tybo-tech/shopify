@@ -1,0 +1,29 @@
+<div class="form form-card w-600 mb-2" *ngIf="category">
+  <div class="d-flex-between mb-2">
+    <h3>Sub categories</h3>
+   
+  </div>
+
+  <app-list-view
+    *ngIf="items"
+    [items]="items"
+    [showDelete]="showDelete"
+    (deleteEVent)="deleteEVent($event)"
+    [isSmall]="isSmall"
+  ></app-list-view>
+  <a (click)="startAdding()" class="link-info">Add</a>
+</div>
+
+
+<div class="overlay" *ngIf="showOverlay && newCategory">
+    <div class="overlay__content">
+      <h2 class="overlay-title">
+      Overlay Content
+      <i (click)="showOverlay = false" class="bi bi-x" id="close"></i>
+    </h2>
+    <label for="">Name</label>
+    <input type="text" [(ngModel)]="newCategory.name" />
+    <button (click)="save()">Save</button>
+    </div>
+  </div>
+  

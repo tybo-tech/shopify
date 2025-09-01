@@ -1,0 +1,11 @@
+<ng-container *ngIf="ux && ux.company && ux.cartHelper">
+  <app-strip/>
+  <app-nav [company]="ux.company" [cartHelper]="ux.cartHelper" />
+  <!-- <app-shop-nav  [company]="ux.company" [cartHelper]="ux.cartHelper"/> -->
+  <div class="home">
+    <router-outlet></router-outlet>
+  </div>
+
+  <app-loader *ngIf="ux.loading" />
+  <app-footer  [company]="ux.company" />
+</ng-container>

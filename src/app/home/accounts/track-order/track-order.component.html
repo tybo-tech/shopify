@@ -1,0 +1,31 @@
+<!-- order-success.component.html -->
+<div class="order-success-container" *ngIf="order && company">
+  <div class="modal">
+    <h2>  {{ order.order_no || "ORD-" + order.id }} : {{order.status}}</h2>
+    <div class="order-details">
+      <app-order-summary [order]="order" />
+      <br />
+
+      <br />
+      <br />
+
+      <div
+        class="tracking"
+        *ngIf="order.metadata.statuses && order.metadata.statuses.length"
+      >
+        <h5 *ngFor="let item of order.metadata.statuses">
+          {{ item.status }}
+
+          <span>
+            {{ item.date | date }} {{ item.date | date: "shortTime"}}
+          </span>
+
+          <span class="notes" *ngIf="item.notes"> item.notes </span>
+        </h5>
+      </div>
+    </div>
+    <div class="additional-actions">
+      <button routerLink="/profile">Back</button>
+    </div>
+  </div>
+</div>

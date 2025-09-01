@@ -1,0 +1,26 @@
+<div class="input" *ngIf="categories && product">
+  <div class="" *ngFor="let parent of categories">
+    <div class="d-flex">
+      <input
+        type="checkbox"
+        id="category-{{ parent.id }}"
+        [checked]="is_selected(parent)"
+        (change)="onCategoryChange(parent)"
+      />
+      <label class="bold" for="category-{{ parent.id }}">{{ parent.name }}</label>
+    </div>
+    <div class="child" *ngIf="parent.categories && parent.categories.length">
+      <div class="d-flex" *ngFor="let child of parent.categories">
+        <input
+          type="checkbox"
+          id="category-{{ parent.id }}-{{ child.id }}"
+          [checked]="is_selected(child)"
+          (change)="onCategoryChange(child)"
+        />
+        <label for="category-{{ parent.id }}-{{ child.id }}">{{
+          child.name
+        }}</label>
+      </div>
+    </div>
+  </div>
+</div>

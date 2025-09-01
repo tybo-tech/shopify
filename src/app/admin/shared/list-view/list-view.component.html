@@ -1,0 +1,44 @@
+<div class="list-view-container">
+  <div *ngFor="let item of items" class="list-item">
+    <div class="item-image" [ngClass]="{ 'small-image': isSmall }">
+      <a [routerLink]="item.link">
+        <img *ngIf="item.imageUrl" [src]="item.imageUrl" alt="Item Image" />
+        <div class="grey-card" *ngIf="!item.imageUrl">
+          <i class="bi bi-image"></i>
+        </div>
+      </a>
+    </div>
+    <div class="item-details">
+      <a [routerLink]="item.link">
+        <h3
+          class="title"
+          [innerHTML]="item.title"
+          [ngClass]="{ 'small-header': isSmall }"
+        ></h3>
+      </a>
+      <p
+        [innerHTML]="item.description"
+        [ngClass]="{ 'small-header': isSmall }"
+        *ngIf="item.description"
+      ></p>
+      <p
+        [innerHTML]="item.date | date"
+        [ngClass]="{ 'small-header': isSmall }"
+        *ngIf="item.date"
+      ></p>
+
+      <div *ngIf="item.chips?.length" class="chips">
+        <span class="chip" *ngFor="let chip of item.chips">
+          {{ chip }}
+        </span>
+      </div>
+      <!-- Add more details as needed -->
+    </div>
+    <i
+      *ngIf="showDelete"
+      title="Delete item"
+      (click)="deleteEVent.emit(item); remove(item)"
+      class="bi bi-trash pointer"
+    ></i>
+  </div>
+</div>

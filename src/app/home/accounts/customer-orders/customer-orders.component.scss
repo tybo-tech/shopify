@@ -1,0 +1,81 @@
+/* Orders List Container */
+.orders-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  /* Order Card */
+  .order-item {
+    display: flex;
+    flex-direction: column;
+    width: calc(50% - 10px); /* Adjust the width of each card */
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .image {
+    width: 100%;
+    margin-bottom: 10px;
+ 
+  
+    img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center;
+      height: 5rem;
+    }
+  }
+  
+  .details {
+    h4 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+  
+    .options {
+      font-size: 14px;
+      color: #777;
+      margin-bottom: 5px;
+  
+      span {
+        margin-right: 5px;
+      }
+    }
+  
+    .d-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+  
+      p {
+        font-size: 16px;
+        font-weight: bold;
+        color: #333;
+      }
+  
+      a {
+        font-size: 14px;
+        color: #007bff; /* Change link color as needed */
+        text-decoration: none;
+  
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+  .status{
+    background: #dedede;
+    color: #000000;
+    width: fit-content ;
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: capitalize;
+  }

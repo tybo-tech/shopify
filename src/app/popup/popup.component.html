@@ -1,0 +1,53 @@
+<!-- direct-transfer-popup.component.html -->
+
+<div
+  id="directTransferOverlay"
+  class="overlay"
+  (click)="onOverlayClick($event)"
+  *ngIf="company"
+>
+  <div class="popup">
+    <h2>Payment Information</h2>
+    <p>
+      To complete your order via direct bank transfer, please follow these
+      steps:
+    </p>
+
+    <ul>
+      <li>
+        <strong>Make Payment:</strong> Transfer the total amount to the
+        following bank account details:
+      </li>
+      <li>
+        <strong>Bank Name:</strong> {{ company.metadata.cashTransferBank }}
+      </li>
+      <li>
+        <strong>Account Number:</strong>
+        {{ company.metadata.cashTransferAccount }}
+      </li>
+      <li>
+        <strong>Account Holder:</strong>
+        {{ company.metadata.cashTransferAccountName }}
+      </li>
+      <!-- <li><strong>Reference/Description:</strong> {{ bankDetails.reference }}</li> -->
+    </ul>
+
+    <p>
+      After making the payment, please send the proof of payment or transaction
+      confirmation to {{ company.email }}.
+    </p>
+    <p
+      *ngIf="
+        company.metadata.enableProcessingTime && company.metadata.processingTime
+      "
+      [innerHTML]="company.metadata.processingTime"
+    ></p>
+
+    <p>
+      For any assistance or inquiries, feel free to contact us at
+      {{ company.phone }}.
+    </p>
+
+    <button class="close-btn" (click)="close()">Close</button>
+  </div>
+</div>

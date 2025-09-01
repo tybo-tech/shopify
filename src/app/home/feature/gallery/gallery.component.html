@@ -1,0 +1,77 @@
+
+
+
+<div class="mayanda-benefits">
+  <div class="container">
+    <!-- Food Discount Card -->
+    <div class="card">
+      <h2><i class="bi bi-egg-fried"></i> Food Discounts at Live Games</h2>
+      <p>
+        At Mayanda Empire, your support comes with real perks. When attending live football matches,
+        subscribers enjoy <strong>exclusive discounts on food and refreshments</strong>, courtesy of our food vendor partners.
+        Discount rates vary by event and vendor, offering consistent value wherever you cheer.
+      </p>
+      <blockquote>
+        Because supporting your team should taste as good as it feels.
+      </blockquote>
+    </div>
+
+    <!-- Partnered Services Card -->
+    <div class="card">
+      <h2><i class="bi bi-handshake"></i> Partnered Services</h2>
+      <ul>
+        <li>
+          <i class="bi bi-people-fill"></i>
+          <strong>Funeral Cover:</strong> Provided by our trusted funeral insurance partner to offer dignity and care when it matters most.
+        </li>
+        <li>
+          <i class="bi bi-bus-front"></i>
+          <strong>Transport Services:</strong> Seamless match-day and branch event travel arranged through our national transport network.
+        </li>
+        <li>
+          <i class="bi bi-basket-fill"></i>
+          <strong>Grocery & Butchery Vouchers:</strong> Essential food support delivered through our retail and meat partners — especially for grieving families.
+        </li>
+        <li>
+          <i class="bi bi-cup-straw"></i>
+          <strong>Food Vendor Program:</strong> Match-day meals at discounted rates for subscribers, thanks to our food partner network.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Brand Statement -->
+    <div class="statement">
+      <h2><i class="bi bi-heart-fill"></i> More Than a Brand — We’re a Family</h2>
+      <p>
+        At Mayanda Empire, we’re building more than a customer base. We’re building a community — one supporter, one story at a time.
+        Whether it’s game day, a family need, or a shared goal, we stand beside our people.
+      </p>
+      <blockquote>
+        <strong>Mayanda Empire</strong> — Authentic Football. Genuine Support. Real People.
+      </blockquote>
+    </div>
+  </div>
+</div>
+
+
+<div
+  class="gallery section"
+  *ngIf="section"
+  [style.background]="section.settings['Section Background'].value"
+>
+  <div class="container">
+    <div class="mb-2">
+      <app-section-h2 [settings]="section.settings" />
+      <app-section-p [settings]="section.settings" />
+    </div>
+
+    <div class="grid-2">
+      <div class="img" *ngFor="let item of gellery">
+        <img [src]="item.url" [alt]="item.alt" />
+      </div>
+    </div>
+    <div class="d-flex-center">
+      <app-button [settings]="section.settings" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<ng-container *ngIf="section">
+  <div
+    class="section"
+    [style.background]="section.settings['Section Background'].value"
+  >
+    <div class="container feature d-flex-center">
+      <div class="d-block">
+        <app-section-h2 [settings]="section.settings" />
+      </div>
+      <div class="d-block"><app-section-p [settings]="section.settings" /></div>
+      <div class="d-block">
+        <app-section-img [settings]="section.settings" />
+      </div>
+      <app-button [settings]="section.settings" />
+    </div>
+  </div>
+</ng-container>

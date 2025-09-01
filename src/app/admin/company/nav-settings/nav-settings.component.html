@@ -1,0 +1,87 @@
+<div class="nav-settings" *ngIf="company && company.metadata">
+  <a class="info text-sm" (click)="showOverlay = true">
+    <i class=""></i> <i class="bi bi-palette"></i> Styles
+  </a>
+  <div class="overlay" *ngIf="showOverlay">
+    <div class="overlay__content">
+      <h2 class="overlay-title">
+        Nav styles
+        <i (click)="showOverlay = false" class="bi bi-x" id="close"></i>
+      </h2>
+
+      <!-- LOGO SIZE PC -->
+      <!-- <h4 class="mb-2">
+        Logo size
+      </h4> -->
+      <label for="">Logo size</label>
+      <div class="grid-2 input-grid align-center">
+        <div>
+          <input type="range" [(ngModel)]="company.metadata.logoSizePc" />
+        </div>
+        <div>
+          <input type="number" [(ngModel)]="company.metadata.logoSizePc" />
+        </div>
+      </div>
+
+      <!-- LOGO SIZE MOBILE -->
+      <label for="">Logo size (phone)</label>
+      <div class="grid-2 input-grid align-center mb-2">
+        <div>
+          <input type="range" [(ngModel)]="company.metadata.logoSizeMobile" />
+        </div>
+        <div>
+          <input type="number" [(ngModel)]="company.metadata.logoSizeMobile" />
+        </div>
+      </div>
+      <hr class="mb-2" />
+
+      <!-- NAV BG AND LINKS COLOR -->
+      <div class="grid-3 align-center mb-2">
+        <div>
+          <label for="">Nav background</label>
+          <input
+            type="color"
+            class="p-0"
+            [(ngModel)]="company.metadata.navBackground"
+          />
+        </div>
+        <div>
+          <label for="">Links</label>
+          <input
+            type="color"
+            class="p-0"
+            [(ngModel)]="company.metadata.navLinksColor"
+          />
+        </div>
+        <div>
+          <label for="">Links Active</label>
+          <input
+            type="color"
+            class="p-0"
+            [(ngModel)]="company.metadata.navLinksColorActive"
+          />
+        </div>
+        <div>
+          <label for="">Secondary nav</label>
+          <input
+            type="color"
+            class="p-0"
+            [(ngModel)]="company.metadata.secondaryNavBackground"
+          />
+        </div>
+        <div>
+          <label for="">Secondary links</label>
+          <input
+            type="color"
+            class="p-0"
+            [(ngModel)]="company.metadata.secondaryNavLinks"
+          />
+        </div>
+      </div>
+
+      <button class="mt-1" (click)="showOverlay = false; onSave.emit(company)">
+        Save
+      </button>
+    </div>
+  </div>
+</div>

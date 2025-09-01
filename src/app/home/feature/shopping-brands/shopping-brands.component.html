@@ -1,0 +1,23 @@
+<ng-container *ngIf="section && brands">
+  <div
+    class="section feature container"
+    [style.background]="section.settings['Section Background'].value"
+  >
+    <div class="d-block">
+      <app-section-h2 [settings]="section.settings" />
+    </div>
+
+    <div class="cards mt-2">
+      <a
+        [routerLink]="['/collections', item.slug]"
+        [style.background]="section.settings['Card fill'].value"
+        class="card"
+        *ngFor="let item of brands"
+      >
+        <span [style.color]="section.settings['Card text color'].value">
+          {{ item.name }}
+        </span>
+      </a>
+    </div>
+  </div>
+</ng-container>

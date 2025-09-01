@@ -1,0 +1,12 @@
+<div class="form form-card w-600 mb-2">
+  <div class="d-flex-between mb-2">
+    <h3>Products</h3>
+    <a routerLink="/admin/add-product" class="button w-fit">Add product</a>
+  </div>
+
+  <app-list-view
+    *ngIf="items"
+    [items]="items"
+    (deleteEVent)="deleteEVent($event)"
+  ></app-list-view>
+</div>

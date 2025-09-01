@@ -1,0 +1,55 @@
+<!-- footer.component.html -->
+<footer *ngIf="company">
+  <div class="container">
+    <div class="footer-content container">
+      <div class="footer-links">
+        <h5>Quick links</h5>
+        <a *ngFor="let link of footerLinks" [routerLink]="link.url">{{
+          link.label
+        }}</a>
+      </div>
+      <!-- <div class="footer-links">
+        <h5>Shop</h5>
+        <a *ngFor="let link of footerLinks" [routerLink]="link.url">{{
+          link.label
+        }}</a>
+      </div> -->
+      <div class="footer-links">
+        <h5>Contact us</h5>
+        <a href="tel:+"></a>
+        <a [href]="'tel:+' + company.phone">{{ company.phone }}</a>
+        <a [href]="'mailto:' + company.email">{{ company.email }}</a>
+        <a>{{ company.address }}</a>
+        <div class="d-flex gap-1">
+          <a
+            target="_blank"
+            *ngIf="company.instagram"
+            [href]="company.instagram"
+            ><i class="bi bi-instagram"></i
+          ></a>
+          <a target="_blank" *ngIf="company.facebook" [href]="company.facebook"
+            ><i class="bi bi-facebook"></i
+          ></a>
+          <a target="_blank" *ngIf="company.twitter" [href]="company.twitter"
+            ><i class="bi bi-twitter-x"></i
+          ></a>
+          <a target="_blank" *ngIf="company.tiktok" [href]="company.tiktok"
+            ><i class="bi bi-tiktok"></i
+          ></a>
+        </div>
+      </div>
+
+      <div class="subscribe">
+        <h5 class="text-left">{{ subscribeText }}</h5>
+        <input
+          type="email"
+          placeholder="{{ subscribePlaceholder }}"
+          [(ngModel)]="email"
+        />
+        <button type="submit" (click)="subscribe()">Subscribe</button>
+      </div>
+    </div>
+
+    <p>&copy; {{ currentYear }} {{ company.name }}</p>
+  </div>
+</footer>

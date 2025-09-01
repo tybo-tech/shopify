@@ -1,0 +1,18 @@
+<ng-container *ngIf="item && cartHelper">
+  <div class="cart-item d-flex">
+    <img [src]="item.productImage" alt="" />
+    <div class="details">
+      <h4>
+        <p>{{ item.quantity }} x </p> 
+        {{ item.productName }}
+      </h4>
+      <h5>
+        {{ item.total | currency : "R" }}
+      </h5>
+      <h6 *ngIf="options">
+        {{ options }}
+      </h6>
+
+    </div>
+  </div>
+</ng-container>

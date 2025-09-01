@@ -1,0 +1,23 @@
+<div class="form mt-4">
+  <h2 class="text-center">Creat your account.</h2>
+  <br />
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="username">Your Name:</label>
+      <input type="text" id="username" formControlName="username" />
+    </div>
+
+    <div class="form-group">
+      <label for="username">Email:</label>
+      <input type="email" id="username" formControlName="email" />
+    </div>
+    <div class="form-group">
+      <label for="password">Password:</label>
+      <input type="password" id="password" formControlName="password" />
+    </div>
+    <button type="submit" [disabled]="loginForm.invalid">Create account</button>
+    <a class="d-block mt-2" routerLink="/login"
+      >Already have an account?, Login</a
+    >
+  </form>
+</div>

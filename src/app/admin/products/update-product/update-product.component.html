@@ -1,0 +1,166 @@
+<div class="update-product" *ngIf="product">
+  <br />
+
+  <div class="form form-card">
+    <h3 class="mb-2">Update product</h3>
+    <label for="">Name</label>
+    <input type="text" [(ngModel)]="product.name" />
+    <div class="grid-1">
+      <div class="col">
+        <label for="">Categories</label>
+        <app-category-picker [product]="product"/>
+        <!-- <div *ngIf="categories">
+          <label for="">Category</label>
+          <select type="text" [(ngModel)]="product.category_id">
+            <option [value]="item.id" *ngFor="let item of categories">
+              {{ item.name }}
+            </option>
+          </select>
+        </div> -->
+      </div>
+      <!-- <div class="col">
+        <div *ngIf="categories">
+          <label for="">Sub Category</label>
+          <select type="text" [(ngModel)]="product.category_id">
+            <option [value]="item.id" *ngFor="let item of categories">
+              {{ item.name }}
+            </option>
+          </select>
+        </div>
+      </div> -->
+      <div class="col">
+        <div>
+          <label for="">Type of product</label>
+          <select type="text" [(ngModel)]="product.metadata.type">
+            <option [value]="item" *ngFor="let item of PRODUCT_TYPES">
+              {{ item }}
+            </option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <label for="">Cover Image</label>
+    <app-upload-input size="15" [parentItem]="product" imageKey="image_url" />
+
+    <label for="">More Images</label>
+    <ng-container *ngIf="product.metadata.images">
+      <div class="images">
+        <div
+          class="image"
+          *ngFor="let image of product.metadata.images; let i = index"
+        >
+          <div class="d-flex-between">
+            <app-upload-input [parentItem]="image" imageKey="url" />
+            <i
+              (click)="product.metadata.images.splice(i, 1)"
+              class="bi bi-trash"
+            ></i>
+          </div>
+        </div>
+        <button
+          class="dark"
+          (click)="product.metadata.images.push({ url: '', caption: '' })"
+        >
+          Add image
+        </button>
+      </div>
+    </ng-container>
+    <label for="">Description</label>
+    <textarea [(ngModel)]="product.description"></textarea>
+    <div class="grid-2">
+      <div class="col">
+        <label for="">Is featured?</label>
+        <select type="text" [(ngModel)]="product.featured">
+          <option [value]="item.value" *ngFor="let item of BOOLARRAY">
+            {{ item.label }}
+          </option>
+        </select>
+      </div>
+      <div class="col">
+        <label for="">On sale?</label>
+        <select type="text" [(ngModel)]="product.on_sale">
+          <option [value]="item.value" *ngFor="let item of BOOLARRAY">
+            {{ item.label }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="col">
+        <label for="">Price</label>
+        <input type="text" [(ngModel)]="product.price" />
+      </div>
+      <div class="col">
+        <label for="">Compare Price</label>
+        <input type="text" [(ngModel)]="product.metadata.compare_price" />
+      </div>
+      <div class="col">
+        <label for="">Quantity</label>
+        <input type="number" [(ngModel)]="product.quantity" />
+      </div>
+    
+    </div>
+    <br />
+    <br />
+    <br />
+    <hr />
+    <br />
+    <h5 class="mb-1 d-flex-between">
+      Product options
+      <a (click)="addOption()">Add option</a>
+    </h5>
+    <hr />
+    <table class="options-table">
+      <tr *ngFor="let item of product.metadata.options; let i = index">
+        <td>
+          <input
+            type="text"
+            placeholder="Option name"
+            [(ngModel)]="item.name"
+          />
+          <br />
+          <select type="text" placeholder="Option name" [(ngModel)]="item.type">
+            <option value="">--Select type--</option>
+            <option [value]="item" *ngFor="let item of VARIATION_TYPES">
+              {{ item }}
+            </option>
+          </select>
+        </td>
+        <td>
+          <h6 class="mb-1 d-flex-between">
+            Options <a (click)="addValue(item)">Add value</a>
+          </h6>
+
+          <table class="options-table">
+            <tr *ngFor="let option of item.options; let j = index">
+              <td>
+                <input
+                  style="display: inline-block"
+                  type="text"
+                  placeholder="Option name"
+                  [(ngModel)]="option.value"
+                />
+
+                <ng-container *ngIf="item.type === 'Color'">
+                  <input
+                    style="display: inline-block"
+                    type="color"
+                    placeholder="Option name"
+                    [(ngModel)]="option.code"
+                  />
+                  <app-upload-input [parentItem]="option" imageKey="imageUrl" />
+                </ng-container>
+              </td>
+            </tr>
+          </table>
+          <!-- <i
+          (click)="product.metadata.options.splice(i, 1)"
+          class="bi bi-trash"
+        ></i> -->
+        </td>
+      </tr>
+    </table>
+    <button (click)="save()">Update</button>
+  </div>
+</div>

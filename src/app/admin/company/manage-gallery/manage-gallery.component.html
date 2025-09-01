@@ -1,0 +1,44 @@
+<div class="update-product" *ngIf="company">
+  <br />
+
+  <div class="form form-card mb-2">
+    <h3 class="mb-2">Gallery</h3>
+    <div class="images">
+      <div
+        class="image"
+        *ngFor="let image of company.metadata.images; let i = index"
+      >
+        <div class="d-flex-between">
+          <app-upload-input [parentItem]="image" imageKey="url" />
+          <i
+            (click)="company.metadata.images?.splice(i, 1)"
+            class="bi bi-trash"
+          ></i>
+        </div>
+      </div>
+      <button class="dark" (click)="add()">Add to gallery</button>
+
+      <br />
+      <br />
+      <hr />
+      <br />
+      <h4>My logos</h4>
+      <div
+      class="image"
+      *ngFor="let image of company.metadata.logos; let i = index"
+    >
+      <div class="d-flex-between">
+        <app-upload-input [parentItem]="image" imageKey="url" />
+        <i
+          (click)="company.metadata.logos?.splice(i, 1)"
+          class="bi bi-trash"
+        ></i>
+      </div>
+    </div>
+      <button class="dark" (click)="addToLogos()">Add to logos</button>
+    </div>
+
+    <div class="mb-1"></div>
+    <button (click)="save()">Update</button>
+  </div>
+</div>

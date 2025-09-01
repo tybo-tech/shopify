@@ -1,0 +1,789 @@
+{
+  "images": [
+    {
+      "url": "https://nichetrading.co.za/api/api/upload/uploads/1739937295WhatsApp Image 2025-01-16 at 17.10.31_241e0ee5.jpg",
+      "alt": ""
+    },
+    {
+      "url": "https://nichetrading.co.za/api/api/upload/uploads/1739937298WhatsApp Image 2025-02-06 at 10.58.59_46051a3a.jpg",
+      "alt": ""
+    },
+    {
+      "url": "https://nichetrading.co.za/api/api/upload/uploads/1739937300WhatsApp Image 2025-01-16 at 17.11.44_26ba14d7.jpg",
+      "alt": ""
+    },
+    {
+      "url": "https://nichetrading.co.za/api/api/upload/uploads/1739937302WhatsApp Image 2025-02-06 at 10.59.00_2a1b6937 - Copy.jpg",
+      "alt": ""
+    }
+  ],
+  "pages": [
+    {
+      "id": "shop",
+      "name": "Shop",
+      "sections": [
+        {
+          "pageId": "shop",
+          "type": "feature-intro1",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#041a15",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "All products",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Body Text": {
+              "key": "Body Text",
+              "value": "Explore our premium outdoor collection at Niche Trading, featuring luxury foldable wooden chairs, stylish tables, and branded seating options. Crafted for comfort, durability, and elegance, our products elevate any outdoor setting.",
+              "type": "textarea"
+            },
+            "Body Text Color": {
+              "key": "Body Text Color",
+              "value": "#fafafa",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "",
+              "type": "text"
+            },
+            "Button Link": { "key": "Button Link", "value": "", "type": "text" }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Body Text" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": true
+        },
+        {
+          "pageId": "shop",
+          "type": "all-products",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#051f19",
+              "type": "color"
+            },
+            "Heading": { "key": "Heading", "value": "", "type": "textarea" },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Intro Text": {
+              "key": "Intro Text",
+              "value": "",
+              "type": "textarea"
+            },
+            "Intro Text Color": {
+              "key": "Intro Text Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/shop",
+              "type": "text"
+            }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Intro Text" },
+            { "type": "color", "name": "Intro Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": false
+        }
+      ],
+      "showOnNav": "Yes",
+      "link": "/home/shop"
+    },
+    {
+      "id": "our-work",
+      "name": "Our Work",
+      "sections": [
+        {
+          "pageId": "our-work",
+          "type": "feature-intro1",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#171906",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "Craftsmanship in Every Detail",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Body Text": {
+              "key": "Body Text",
+              "value": "Step into Niche Trading\u2019s gallery, where quality meets innovation. Our collection showcases expert craftsmanship and timeless design, offering luxury, durability, and style in every piece. Explore our range and elevate your outdoor experience.",
+              "type": "textarea"
+            },
+            "Body Text Color": {
+              "key": "Body Text Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/about-us",
+              "type": "text"
+            }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Body Text" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": true
+        },
+        {
+          "pageId": "our-work",
+          "type": "gallery",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#0b0a19",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "Our Work",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Intro Text": {
+              "key": "Intro Text",
+              "value": "Take a visual journey through our diverse and inspiring photo collection.",
+              "type": "textarea"
+            },
+            "Intro Text Color": {
+              "key": "Intro Text Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "Contact Us",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/contact-us",
+              "type": "text"
+            }
+          },
+          "isArray": true,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Intro Text" },
+            { "type": "color", "name": "Intro Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": false
+        }
+      ],
+      "showOnNav": "Yes",
+      "link": "/home/our-work"
+    },
+    {
+      "id": "about-us",
+      "name": "About Us",
+      "sections": [
+        {
+          "pageId": "about-us",
+          "type": "feature-intro1",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#ea896d",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "About Niche Trading\n",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "black",
+              "type": "color"
+            },
+            "Body Text": {
+              "key": "Body Text",
+              "value": "Founded with a passion for quality and innovation, Niche Trading specializes in premium outdoor furniture and customizable luxury seating. We are committed to delivering exceptional craftsmanship and timeless design for every space.",
+              "type": "textarea"
+            },
+            "Body Text Color": {
+              "key": "Body Text Color",
+              "value": "black",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/about-us",
+              "type": "text"
+            }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Body Text" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": false
+        },
+        {
+          "pageId": "about-us",
+          "type": "center-hero",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#091220",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "Who We Are\n",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Body Text": {
+              "key": "Body Text",
+              "value": "At Niche Trading, we are passionate about delivering high-quality outdoor furniture designed for comfort, style, and durability. Our team is dedicated to providing exceptional products and personalized service, ensuring every client finds the perfect fit for their space.",
+              "type": "textarea"
+            },
+            "Body Text Color": {
+              "key": "Body Text Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Image": {
+              "key": "Image",
+              "value": "https://nichetrading.co.za/api/api/upload/uploads/1739938442WhatsApp Image 2025-01-16 at 17.11.16_e54ae2f5.jpg",
+              "type": "image"
+            },
+            "Pc Image Width": {
+              "key": "Pc Image Width",
+              "value": "60%",
+              "type": "text"
+            },
+            "Phone Image Width": {
+              "key": "Phone Image Width",
+              "value": "94%",
+              "type": "text"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "See our work",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/our-work",
+              "type": "text"
+            }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Body Text" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "image", "name": "Image" },
+            { "type": "text", "name": "Pc Image Width" },
+            { "type": "text", "name": "Phone Image Width" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": true
+        }
+      ],
+      "showOnNav": "Yes",
+      "link": "/home/about-us"
+    },
+    {
+      "id": "contact-us",
+      "name": "Contact Us",
+      "sections": [
+        {
+          "pageId": "contact-us",
+          "type": "feature-intro1",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#05121a",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "Contact Us",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Body Text": {
+              "key": "Body Text",
+              "value": "Have questions or need assistance? We\u2019re here to help! Reach out to Niche Trading through our contact details or use the form below\u2014we look forward to assisting you.",
+              "type": "textarea"
+            },
+            "Body Text Color": {
+              "key": "Body Text Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "",
+              "type": "text"
+            },
+            "Button Link": { "key": "Button Link", "value": "", "type": "text" }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Body Text" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": true
+        },
+        {
+          "pageId": "contact-us",
+          "type": "contact-form",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#0b0504",
+              "type": "color"
+            },
+            "Heading": { "key": "Heading", "value": "", "type": "textarea" },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "black",
+              "type": "color"
+            },
+            "Intro Text Color": {
+              "key": "Intro Text Color",
+              "value": "black",
+              "type": "color"
+            }
+          },
+          "isArray": true,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "color", "name": "Intro Text Color" }
+          ],
+          "open": false
+        }
+      ],
+      "link": "/home/contact-us",
+      "showOnNav": "Yes"
+    },
+    {
+      "id": "account",
+      "name": "Account",
+      "sections": [],
+      "link": "/login",
+      "showOnNav": "Yes"
+    },
+    {
+      "id": "home",
+      "name": "Home",
+      "sections": [
+        {
+          "pageId": "home",
+          "type": "hero-slider",
+          "settings": {
+            "slides": {
+              "key": "slides",
+              "value": [
+                {
+                  "text": "Luxury Outdoor Comfort \u2013 Personalized Just for You!",
+                  "image": "https://nichetrading.co.za/api/api/upload/uploads/1739936466WhatsApp Image 2025-01-16 at 17.11.16_e54ae2f5.jpg",
+                  "subText": "Enhance your relaxation with our stylish, durable foldable wooden chairs\u2014perfect for poolsides, events, and branded promotions.",
+                  "link": "/home/shop",
+                  "label": "Explore our products"
+                },
+                {
+                  "text": "Elevate Your Outdoor Experience in Style!",
+                  "image": "https://nichetrading.co.za/api/api/upload/uploads/1739936473WhatsApp Image 2025-01-16 at 17.11.44_26ba14d7.jpg",
+                  "subText": "Enjoy unmatched comfort with our luxury foldable wooden chairs. Lightweight, durable, and customizable, they\u2019re the perfect addition to any beachside retreat, patio, or outdoor lounge.",
+                  "link": "/home/shop",
+                  "label": "See by yourself"
+                }
+              ],
+              "type": "slides"
+            }
+          },
+          "isArray": true,
+          "inputs": [{ "type": "slides", "name": "slides" }],
+          "open": false
+        },
+        {
+          "pageId": "home",
+          "type": "feature-intro1",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#041203",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "Why Our Customers Love Niche Trading Corporation",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Body Text": {
+              "key": "Body Text",
+              "value": "Our exclusive luxury design is crafted for both comfort and aesthetics, ensuring a premium outdoor experience. With custom branding options, our chairs are perfect for events, hotels, and businesses looking to make a statement. We offer nationwide delivery across South Africa, making it easy to get your perfect outdoor setup wherever you are. Designed to be durable and weather-resistant, our products are built to last in any outdoor setting. Plus, our personalized customer service ensures you get exactly what you need, with expert support every step of the way.",
+              "type": "textarea"
+            },
+            "Body Text Color": {
+              "key": "Body Text Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "Read More",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/about-us",
+              "type": "text"
+            }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Body Text" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": false
+        },
+        {
+          "pageId": "home",
+          "type": "featured-products",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#02151d",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "All Products",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Intro Text": {
+              "key": "Intro Text",
+              "value": "Explore our carefully selected range at Niche Trading, featuring premium outdoor furniture, luxury wooden chairs, and stylish accessories. Designed for comfort, durability, and elegance, our products bring quality and customization to every space.",
+              "type": "textarea"
+            },
+            "Intro Text Color": {
+              "key": "Intro Text Color",
+              "value": "#ededed",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "View all products",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/shop",
+              "type": "text"
+            }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Intro Text" },
+            { "type": "color", "name": "Intro Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": false
+        },
+        {
+          "pageId": "home",
+          "type": "feature-intro1",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#151802",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "We strive to enhance everyday experiences by delivering exceptional products and service. Our commitment to quality, customer satisfaction, and long-term relationships ensures a seamless shopping experience for every client.",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Body Text": {
+              "key": "Body Text",
+              "value": "MANAGEMENT-Niche Trading",
+              "type": "textarea"
+            },
+            "Body Text Color": {
+              "key": "Body Text Color",
+              "value": "#ffc2ef",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "",
+              "type": "text"
+            },
+            "Button Link": { "key": "Button Link", "value": "", "type": "text" }
+          },
+          "isArray": false,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Body Text" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "color", "name": "Body Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": true
+        },
+        {
+          "pageId": "home",
+          "type": "gallery",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#1a0417",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "Our Work",
+              "type": "text"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Intro Text": {
+              "key": "Intro Text",
+              "value": "Take a visual journey through our diverse and inspiring photo collection.",
+              "type": "textarea"
+            },
+            "Intro Text Color": {
+              "key": "Intro Text Color",
+              "value": "#ffffff",
+              "type": "color"
+            },
+            "Button Text": {
+              "key": "Button Text",
+              "value": "Explore More",
+              "type": "text"
+            },
+            "Button Link": {
+              "key": "Button Link",
+              "value": "/home/our-work",
+              "type": "text"
+            }
+          },
+          "isArray": true,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "text", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "textarea", "name": "Intro Text" },
+            { "type": "color", "name": "Intro Text Color" },
+            { "type": "text", "name": "Button Text" },
+            { "type": "text", "name": "Button Link" }
+          ],
+          "open": false
+        },
+        {
+          "pageId": "home",
+          "type": "feature-cards",
+          "settings": {
+            "Section Background": {
+              "key": "Section Background",
+              "value": "#ea896d",
+              "type": "color"
+            },
+            "Heading": {
+              "key": "Heading",
+              "value": "Our Work",
+              "type": "textarea"
+            },
+            "Heading Color": {
+              "key": "Heading Color",
+              "value": "black",
+              "type": "color"
+            },
+            "cards": {
+              "key": "cards",
+              "value": [
+                {
+                  "title": "Card 1",
+                  "description": "This is the first feature card with a customizable title and description.",
+                  "icon": "fa-icon1"
+                },
+                {
+                  "title": "Card 2",
+                  "description": "This is the second feature card with a customizable title and description.",
+                  "icon": "fa-icon2"
+                },
+                {
+                  "title": "Card 3",
+                  "description": "This is the third feature card with a customizable title and description.",
+                  "icon": "fa-icon2"
+                }
+              ],
+              "type": "cards"
+            }
+          },
+          "isArray": true,
+          "inputs": [
+            { "type": "color", "name": "Section Background" },
+            { "type": "textarea", "name": "Heading" },
+            { "type": "color", "name": "Heading Color" },
+            { "type": "cards", "name": "cards" }
+          ]
+        }
+      ],
+      "link": "/",
+      "showOnNav": "No"
+    }
+  ],
+  "deliveryFees": [
+    { "min": 0, "max": 5, "value": 100 },
+    { "min": 6, "max": 15, "value": 150 },
+    { "min": 16, "max": 35, "value": 250 },
+    { "min": 36, "max": 50, "value": 350 },
+    { "min": 51, "max": 99999999999, "value": 400 }
+  ],
+  "varations": [],
+  "deliveryFeesTypes": [
+    { "id": "ootjq9jhd", "name": "Pexi 5 days", "price": 75 },
+    { "id": "od2yfy5qy", "name": "Pexi 3 days", "price": 100 },
+    { "id": "t1gwnmexr", "name": "RMX Door to door", "price": 100 },
+    { "id": "2p9yg7yvm", "name": "Large packege", "price": 150 }
+  ],
+  "orderPrefix": "ORD-",
+  "enableProcessingTime": true,
+  "processingTime": "Please allow 5 days for us to process the order",
+  "enableYoco": true,
+  "enableDemoMode": true,
+  "yocoPaymentKeyLive": "sk_live_719e114dNoYWzEQ176845e3a596c",
+  "yocoPaymentKeySandBox": "sk_test_09bfebcbNoYWzEQd74045f68d62a",
+  "enableCashTransfer": true,
+  "cashTransferBank": "FNB",
+  "cashTransferAccount": "000 00000 00000 ",
+  "cashTransferBranch": "250 655",
+  "cashTransferAccountType": "Cheque",
+  "cashTransferAccountName": "NicheTrading",
+  "useWeight": "Yes",
+  "webUrl": "https://nichetrading.co.za",
+  "noReplyEmail": "no-reply@nichetrading.co.za",
+  "emailApiEndPoint": "https://nichetrading.co.za/api/send-qual.php",
+  "logoSizePc": 32,
+  "logoSizeMobile": 45
+}

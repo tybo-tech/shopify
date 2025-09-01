@@ -1,0 +1,130 @@
+{
+  "companies": {
+    "scentaholics": {
+      "id": 1,
+      "name": "Scentaholics",
+      "baseUrl": "https://scenta-holics.com",
+      "domain": "https://www.scentaholics.com",
+      "seo": {
+        "title": "Scentaholics - Your Luxury Perfume Destination",
+        "description": "Discover luxury perfumes at affordable rates and elevate your fragrance experience with Scentaholics. Explore our unique collection and learn about perfume trends and application techniques.",
+        "keywords": "perfume, luxury fragrance, cologne, scent, beauty, perfume store",
+        "twitterHandle": "@Scentaholics",
+        "socialImage": "https://scentaholics.com/og-image.jpg",
+        "favicon": "favicon.ico"
+      }
+    },
+    "sethele": {
+      "id": 2,
+      "name": "Sethele Trading Pty Ltd",
+      "baseUrl": "https://setheletrading.co.za",
+      "domain": "https://www.setheletrading.com",
+      "seo": {
+        "title": "Sethele Trading Pty Ltd: Your Destination for Personalized Excellence",
+        "description": "Explore personalized school uniforms, safety clothing, corporate gifts, and sports apparel at Sethele Trading Pty Ltd. Elevate your style, safety, and success with our curated collections.",
+        "keywords": "school uniforms, safety clothing, corporate gifts, sports apparel, custom branding",
+        "twitterHandle": "@SetheleTrading",
+        "socialImage": "https://store.tybo.co.za/api/api/upload/uploads/17068461691701598728.webp",
+        "favicon": "favicon.ico"
+      }
+    },
+    "mollo": {
+      "id": 3,
+      "name": "Mollo Klothing",
+      "baseUrl": "https://molloklothing.co.za",
+      "domain": "https://www.molloklothing.com",
+      "seo": {
+        "title": "Mollo Klothing - Your Streetwear Destination",
+        "description": "Explore Mollo Klothing's unique streetwear collections, featuring hoodies, tracksuits, shirts, hats, and more. Elevate your style with comfort and individuality.",
+        "keywords": "streetwear, hoodies, tracksuits, urban fashion, street style, clothing",
+        "twitterHandle": "@MolloKlothing",
+        "socialImage": "https://molloklothing.co.za/og-image.jpg",
+        "favicon": "favicon.ico"
+      }
+    },
+    "tybo": {
+      "id": 4,
+      "name": "Tybo Solution",
+      "baseUrl": "https://tybofashion.co.za",
+      "domain": "https://www.tybofashion.com",
+      "seo": {
+        "title": "Tybo Solution - Discover Unique Fashion in South Africa",
+        "description": "Discover unique styles on Tybo Solution, connecting you with talented fashion designers. Explore ready-to-wear masterpieces and personalized designs tailored just for you.",
+        "keywords": "fashion, designers, ready-to-wear, custom designs, unique styles, South Africa",
+        "twitterHandle": "@tybofashion",
+        "socialImage": "https://tybofashion.co.za/og-image.jpg",
+        "favicon": "favicon.ico"
+      }
+    },
+    "eyeinthesky": {
+      "id": 5,
+      "name": "Eye in the Sky",
+      "baseUrl": "https://eyeintheskysa.co.za",
+      "domain": "https://www.eyeinthesky.com",
+      "seo": {
+        "title": "Eye in the Sky - CCTV and Automation Specialists",
+        "description": "Eye in the Sky specializes in CCTV sales, installation, and automation solutions. Discover high-quality security and automation products tailored to your needs.",
+        "keywords": "CCTV, automation specialists, security systems, installation, smart home technology",
+        "twitterHandle": "@eyeinthesky",
+        "socialImage": "https://eyeinthesky.com/og-image.jpg",
+        "favicon": "favicon.ico"
+      }
+    },
+    "niche": {
+      "id": 6,
+      "name": "Niche Trading",
+      "baseUrl": "https://nichetrading.co.za",
+      "domain": "https://www.nichetrading.com",
+      "seo": {
+        "title": "Niche Trading: Premium Outdoor Furniture & Custom Branding",
+        "description": "Discover luxury foldable wooden chairs, branded seating, and premium outdoor furniture. Perfect for events, poolside relaxation, and business promotions.",
+        "keywords": "outdoor furniture, wooden chairs, branded seating, custom furniture, events",
+        "twitterHandle": "@NicheTrading",
+        "socialImage": "https://nichetrading.com/og-image.jpg",
+        "favicon": "favicon.ico"
+      }
+    },
+    "medicalscientists": {
+      "id": 7,
+      "name": "Medical Scientists Shop",
+      "baseUrl": "https://shop.medicalscientists.co.za",
+      "domain": "https://shop.medicalscientists.co.za",
+      "seo": {
+        "title": "Medical Scientists Shop - Professional Medical Equipment",
+        "description": "Professional medical equipment and supplies for medical scientists and healthcare professionals. Quality instruments and tools for medical research and practice.",
+        "keywords": "medical equipment, medical supplies, healthcare, medical instruments, laboratory equipment",
+        "twitterHandle": "@MedicalScientists",
+        "socialImage": "https://shop.medicalscientists.co.za/og-image.jpg",
+        "favicon": "favicon.ico"
+      }
+    },
+    "tybo-store": {
+      "id": 8,
+      "name": "Tybo Store",
+      "baseUrl": "https://store.tybo.co.za",
+      "domain": "https://store.tybo.co.za",
+      "seo": {
+        "title": "Tybo Store - Quality Products Online",
+        "description": "Shop quality products online at Tybo Store. Discover a wide range of items with excellent customer service and fast delivery across South Africa.",
+        "keywords": "online store, quality products, South Africa, e-commerce, shopping",
+        "twitterHandle": "@TyboStore",
+        "socialImage": "https://store.tybo.co.za/og-image.jpg",
+        "favicon": "favicon.ico"
+      }
+    }
+  },
+  "local": {
+    "id": 999,
+    "name": "Local Development",
+    "baseUrl": "http://localhost:8080",
+    "domain": "http://localhost:4200",
+    "seo": {
+      "title": "Local Development - Testing Environment",
+      "description": "Local development environment for testing purposes.",
+      "keywords": "development, testing, local",
+      "twitterHandle": "@DevMode",
+      "socialImage": "http://localhost:4200/og-image.jpg",
+      "favicon": "favicon.ico"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.overlay {
+  flex-direction: column;
+  overflow-y: hidden;
+  padding: 2rem;
+  .form-card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    max-height: 100vh;
+    overflow-y: auto;
+    .section{
+        cursor: pointer;
+    }
+  }
+}

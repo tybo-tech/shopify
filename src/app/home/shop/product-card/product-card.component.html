@@ -1,0 +1,17 @@
+<a
+  *ngIf="product"
+  class="category-card"
+  [routerLink]="['/product', product.slug]"
+>
+  <img [src]="product.image_url || default_image" alt="{{ product.name }}" />
+  <p>{{ product.name }}</p>
+  <p class="price">
+    {{ product.price | currency : "R" }}
+    <span>
+      <del *ngIf="product.metadata.compare_price">{{
+        product.metadata.compare_price | currency : "R"
+      }}</del>
+    </span>
+  </p>
+  <button class="btn"><i class="bi bi-bag-fill"></i> Add to cart</button>
+</a>

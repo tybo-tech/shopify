@@ -1,0 +1,13 @@
+h1 {
+    font-size: 3rem;
+    max-width: 800px;
+    text-align: left;
+    font-weight: 400 !important;
+    width: 80%;
+    text-transform: none;
+    @media only screen and (max-width: 600px) {
+      font-size: 1.8rem;
+      width: 100%;
+    }
+  }
+  

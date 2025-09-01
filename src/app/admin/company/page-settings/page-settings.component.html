@@ -1,0 +1,59 @@
+<div class="update-product" *ngIf="company && page">
+  <br />
+
+  <div class="form form-card mb-2">
+    <h3 class="mb-2">Edit: {{ page.name }}</h3>
+    <label for="">Page name</label>
+    <input type="text" (input)="getSlug(page)" [(ngModel)]="page.name" />
+    <label for="">Show on navigation</label>
+    <select type="text" [(ngModel)]="page.showOnNav">
+      <option [value]="item" *ngFor="let item of ['Yes', 'No']">
+        {{ item }}
+      </option>
+    </select>
+
+    <ng-container *ngIf="page.showOnNav === 'Yes'">
+      <label for="">Page link</label>
+      <input type="text" (input)="getSlug(page)" [(ngModel)]="page.link"
+    /></ng-container>
+  </div>
+  <h3 class="mb-2">{{ page.name }} page sections</h3>
+  <div
+    class="form form-card mb-2"
+    *ngFor="let section of page.sections; let i = index"
+  >
+    <div class="images">
+      <div class="mb-1">
+        <div class="d-flex-between gap-1">
+          <div class="">
+            <input disabled type="text" [(ngModel)]="section.type" />
+          </div>
+          <i (click)="page.sections.splice(i, 1)" class="bi bi-trash"></i>
+        </div>
+        <div class="d-flex gap-1">
+          <a
+            (click)="section.open = section.open ? false : true"
+            class="text-small text-info"
+            >Settings</a
+          >
+          <a (click)="move('up', i)" class="text-small text-info"
+            ><i class="bi bi-arrow-up"></i> Move up</a
+          >
+          <a (click)="move('down', i)" class="text-small text-info"
+            ><i class="bi bi-arrow-down"></i> Move down</a
+          >
+        </div>
+        <app-section-settings *ngIf="section.open" [section]="section" (onClose)="section.open = false" />
+      </div>
+    </div>
+  </div>
+  <div class="form form-card mb-2">
+    <button class="dark" (click)="addSection()">Add Section</button>
+    <button class="" (click)="save()">Save</button>
+  </div>
+  <app-add-section
+    *ngIf="showAddSection"
+    (sectionAdded)="handleSectionAdded($event)"
+    [page]="page"
+  ></app-add-section>
+</div>

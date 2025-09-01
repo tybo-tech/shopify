@@ -1,0 +1,17 @@
+<div class="section" *ngIf="section && collectionId && catergory">
+  <div class="container">
+    <div class="long-card">
+      <h2 class="d-flex space-between">
+        <span>{{ catergory.name }} </span>
+        <a class="span-2" [href]="'/collections/' + catergory.slug">
+          All products
+        </a>
+      </h2>
+      <div class="items">
+        <div class="item" *ngFor="let product of catergory.products">
+          <app-product-card [product]="product" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

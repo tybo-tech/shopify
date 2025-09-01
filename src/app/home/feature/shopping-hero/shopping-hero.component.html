@@ -1,0 +1,16 @@
+<div class="container">
+  <div
+    class="slider-container"
+    *ngIf="section && slider.length && slider2.length"
+  >
+    <div class="slider">
+      <app-slider [slides]="slider" />
+    </div>
+
+    <div class="images">
+      <a *ngFor="let item of slider2" [href]="item.alt">
+        <img [src]="item.url" [alt]="item.alt" />
+      </a>
+    </div>
+  </div>
+</div>

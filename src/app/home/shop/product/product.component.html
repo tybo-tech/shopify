@@ -1,0 +1,140 @@
+<app-cart-modal (closeCart)="showCart = false" *ngIf="showCart" />
+<section>
+  <div class="product container" *ngIf="company && product">
+    <div class="grid-2">
+      <div class="product-image">
+        <div class="p-1">
+          <img [src]="product.image_url" alt="Product Image" />
+        </div>
+        <img
+          [src]="logo"
+          *ngIf="logoOption && logo"
+          class="logo"
+          [ngClass]="[logoSize, logoPosition]"
+          alt=""
+        />
+      </div>
+      <div class="product-details">
+        <h1>{{ product.name }}</h1>
+        <div class="tags">
+          <div class="tag">
+            <span class="label"> AVAILABLE: </span>
+            <span
+              class="value stock"
+              [ngClass]="{
+                green: isInStock && !isLowStock,
+                red: !isInStock,
+                orange: isLowStock
+              }"
+            >
+              {{ stockStatusText }}
+            </span>
+          </div>
+          <div
+            class="tag"
+            *ngIf="
+              product.metadata.categories && product.metadata.categories.length
+            "
+          >
+            <span class="label"> CATEGORY:</span>
+            <a
+              [href]="'/collections/' + item.slug"
+              class="value"
+              *ngFor="let item of product.metadata.categories; let i = index"
+            >
+              {{ item.name }}
+              <i *ngIf="i < product.metadata.categories.length - 1">,</i>
+            </a>
+          </div>
+        </div>
+        <p class="text-secondary">
+          {{ product.description.substring(0, 150) }}...
+        </p>
+        <h3 class="price">
+          {{ product.price | currency : "R" }}
+          <span>
+            <del *ngIf="product.metadata.compare_price">{{
+              product.metadata.compare_price | currency : "R"
+            }}</del>
+          </span>
+        </h3>
+        <div *ngFor="let item of product.metadata.options">
+          <app-drop-down
+            dropStyle="chips"
+            [label]="'Choose ' + item.name"
+            [items]="item.options"
+            [selectedValue]="item.value || ''"
+            (selectedValueChange)="
+              item.value = $event; item.error = ''; checkImage(item)
+            "
+          />
+          <small *ngIf="item.error" style="color: rgb(252, 79, 79)"
+            >{{ item.error }} {{ item.name.toLocaleLowerCase() }}</small
+          >
+        </div>
+
+        <!-- <app-drop-down label="Choose color" />
+        <app-drop-down label="Choose size" /> -->
+
+        <div class="d-flex gap-1">
+          <app-cart-qty
+            *ngIf="isInStock"
+            (qtyChange)="onQuantityChange($event)"
+            [qty]="cartOptions.quantity"
+          />
+          <div
+            *ngIf="!isInStock"
+            class="cart-qty-disabled"
+            title="Product is out of stock"
+          >
+            <span class="qty-disabled">Qty: {{ cartOptions.quantity }}</span>
+          </div>
+          <button
+            class="btn dark btn-sm"
+            [disabled]="!isInStock"
+            [ngClass]="{ 'disabled': !isInStock }"
+          >
+            <i class="bi bi-heart"></i> Add to wishlist
+          </button>
+        </div>
+        <button
+          class="btn btn-ouline"
+          (click)="addToCart()"
+          [disabled]="!isInStock"
+          [ngClass]="{
+            'disabled': !isInStock,
+            'out-of-stock': !isInStock
+          }"
+        >
+          {{ addToCartButtonText }}
+        </button>
+        <button
+          class="btn"
+          (click)="buyNow()"
+          [disabled]="!isInStock"
+          [ngClass]="{
+            'disabled': !isInStock,
+            'out-of-stock': !isInStock
+          }"
+        >
+          {{ buyNowButtonText }}
+        </button>
+      </div>
+    </div>
+
+    <div></div>
+
+    <fieldset>
+      <legend>Description</legend>
+      <p class="text-secondary">
+        {{ product.description }}
+      </p>
+    </fieldset>
+
+    <app-related-products [collectionId]="collectionId" />
+  </div>
+</section>
+
+<div class="">
+  <app-featured-categories />
+</div>

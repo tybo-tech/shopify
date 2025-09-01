@@ -1,0 +1,33 @@
+<div *ngIf="slider2 && slider">
+  <h5>Slider</h5>
+  <div *ngFor="let slider of slider">
+    <div class="grid-2" style="grid-template-columns: 100px auto">
+      <app-upload-input imageKey="url" [parentItem]="slider" />
+      <input
+        style="height: 34px; position: relative; top: 30px"
+        type="text"
+        placeholder="Link"
+        [(ngModel)]="slider.alt"
+      />
+    </div>
+  </div>
+  <br />
+  <hr />
+  <br />
+  <h5>4 Image</h5>
+  <p class="text-sm">
+    Please upload 4 images for the 4 image section. They must always be 4.
+    PLEASE!!!!
+  </p>
+  <div *ngFor="let slider of slider2">
+    <div class="grid-2" style="grid-template-columns: 100px auto">
+      <app-upload-input imageKey="url" [parentItem]="slider" />
+      <input
+        style="height: 34px; position: relative; top: 30px"
+        type="text"
+        placeholder="Link"
+        [(ngModel)]="slider.alt"
+      />
+    </div>
+  </div>
+</div>

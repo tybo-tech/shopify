@@ -1,0 +1,52 @@
+<div class="update-product" *ngIf="product">
+  <br />
+
+  <div class="form form-card">
+    <h3 class="mb-2">Add product</h3>
+    <label for="">Name</label>
+    <input type="text" [(ngModel)]="product.name" />
+    <div *ngIf="categories">
+      <label for="">Category</label>
+      <select type="text" [(ngModel)]="product.category_id">
+        <option [value]="item.id" *ngFor="let item of categories">
+          {{ item.name }}
+        </option>
+      </select>
+    </div>
+
+    <label for="">Image</label>
+    <app-upload-input [parentItem]="product" imageKey="image_url" />
+
+    <label for="">Description</label>
+    <textarea [(ngModel)]="product.description"></textarea>
+    <div class="grid-2">
+      <div class="col">
+        <label for="">Is featured?</label>
+        <select type="text" [(ngModel)]="product.featured">
+          <option [value]="item.value" *ngFor="let item of BOOLARRAY">
+            {{ item.label }}
+          </option>
+        </select>
+      </div>
+      <div class="col">
+        <label for="">On sale?</label>
+        <select type="text" [(ngModel)]="product.on_sale">
+          <option [value]="item.value" *ngFor="let item of BOOLARRAY">
+            {{ item.label }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="col">
+        <label for="">Price</label>
+        <input type="number" [(ngModel)]="product.price" />
+      </div>
+      <div class="col">
+        <label for="">Quantity</label>
+        <input type="number" [(ngModel)]="product.quantity" />
+      </div>
+    </div>
+    <button (click)="save()">Save</button>
+  </div>
+</div>

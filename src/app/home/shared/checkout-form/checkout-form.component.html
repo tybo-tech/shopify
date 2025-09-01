@@ -1,0 +1,106 @@
+<div *ngIf="user">
+  <div>
+    <label for="firstName">Name and Surname:</label>
+    <input
+      type="text"
+      id="firstName"
+      name="firstName"
+      [(ngModel)]="user.username"
+      required
+      (change)="valueChange.emit(user)"
+    />
+    <div class="error" *ngIf="validations && validations.name">
+      <i class="bi bi-exclamation-triangle"></i> {{ validations.name }}
+    </div>
+  </div>
+
+  <div>
+    <label for="streetAddress">Street Address:</label>
+    <input
+      type="text"
+      id="streetAddress"
+      name="streetAddress"
+      [(ngModel)]="user.address_line_1"
+      required
+      (change)="valueChange.emit(user)"
+    />
+    <div class="error" *ngIf="validations && validations.addressLine1">
+      <i class="bi bi-exclamation-triangle"></i> {{ validations.addressLine1 }}
+    </div>
+  </div>
+
+  <div>
+    <label for="streetAddress">Address Line 2:</label>
+    <input
+      type="text"
+      id="streetAddress"
+      name="streetAddress"
+      [(ngModel)]="user.address_line_2"
+      required
+      (change)="valueChange.emit(user)"
+    />
+    <div class="error" *ngIf="validations && validations.addressLine2">
+      <i class="bi bi-exclamation-triangle"></i> {{ validations.addressLine2 }}
+    </div>
+  </div>
+
+  <div>
+    <label for="city">City:</label>
+    <input
+      type="text"
+      id="city"
+      name="city"
+      [(ngModel)]="user.city"
+      required
+      (change)="valueChange.emit(user)"
+    />
+    <div class="error" *ngIf="validations && validations.city">
+      <i class="bi bi-exclamation-triangle"></i> {{ validations.city }}
+    </div>
+  </div>
+
+  <div>
+    <label for="postalCode">Postal Code:</label>
+    <input
+      type="text"
+      id="postalCode"
+      name="postalCode"
+      [(ngModel)]="user.address"
+      required
+      (change)="valueChange.emit(user)"
+    />
+    <div class="error" *ngIf="validations && validations.postalCode">
+      <i class="bi bi-exclamation-triangle"></i> {{ validations.postalCode }}
+    </div>
+  </div>
+
+  <h5 class="mt-2">Contact Information</h5>
+  <div>
+    <label for="email">Email Address:</label>
+    <input
+      type="text"
+      id="email"
+      name="email"
+      [(ngModel)]="user.email"
+      required
+      (change)="valueChange.emit(user)"
+    />
+    <div class="error" *ngIf="validations && validations.email">
+      <i class="bi bi-exclamation-triangle"></i> {{ validations.email }}
+    </div>
+  </div>
+  <div>
+    <label for="phone">Phone Number:</label>
+    <input
+      type="text"
+      id="phone"
+      name="phone"
+      [(ngModel)]="user.phone_number"
+      required
+      (change)="valueChange.emit(user)"
+    />
+    <div class="error" *ngIf="validations && validations.phone">
+      <i class="bi bi-exclamation-triangle"></i> {{ validations.phone }}
+    </div>
+  </div>
+</div>

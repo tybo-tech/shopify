@@ -1,0 +1,41 @@
+.order-summary {
+    position: sticky;
+    top: 0;
+    max-width: 500px;
+    background: white;
+    .heading {
+      font-weight: 600;
+      
+      padding: 1rem;
+      border-bottom: var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+    .actions {
+      padding: 1rem;
+      margin-top: 1rem;
+      border-bottom: var(--border);
+  
+      h4 {
+        font-weight: 400;
+        color: var(--grey);
+        font-size: 14px;
+        span{
+            color: rgb(83, 83, 83);
+            font-size: 16px;
+        }
+      }
+      p {
+        color: var(--grey);
+        font-size: 0.75rem;
+      }
+      .btn {
+        width: 100%;
+        margin-top: 1rem;
+      }
+    }
+  }
+  
+  .tracking{
+    margin: 1rem;
+  }

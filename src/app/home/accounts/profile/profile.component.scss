@@ -1,0 +1,55 @@
+.my-container {
+  background-color: #f4f4f4;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 3rem 0;
+  .card {
+    height: fit-content;
+    width: 96%;
+    max-width: 400px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    h2 {
+      margin-bottom: 1rem;
+      width: 100%;
+      text-align: left;
+      font-size: 20px;
+    }
+    p{
+      text-align: left;
+      font-size: 16px;
+    }
+    cursor: pointer;
+    .card-content {
+      width: 100%;
+      padding: 20px;
+      .text-center {
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: column;
+      }
+    }
+    .small {
+      padding: 0.5rem 0;
+      p {
+        font-size: 14px;
+        color: #8b8b8b;
+        display: block;
+      }
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+}

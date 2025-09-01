@@ -1,0 +1,27 @@
+
+
+<div class="update-product" *ngIf="category">
+  <div class="form form-card">
+    <h3 class="mb-2">Add category</h3>
+    <label for="">Name</label>
+    <input type="text" [(ngModel)]="category.name" />
+
+    <label for="">Description</label>
+    <textarea [(ngModel)]="category.description"></textarea>
+
+    <label for="">Image</label>
+    <app-upload-input [parentItem]="category" imageKey="image_url" />
+
+    <div class="grid-2">
+      <div class="col">
+        <label for="">Is featured?</label>
+        <select type="text" [(ngModel)]="category.featured">
+          <option [value]="item.value" *ngFor="let item of BOOLARRAY">
+            {{ item.label }}
+          </option>
+        </select>
+      </div>
+    </div>
+    <button (click)="save()">Save</button>
+  </div>
+</div>

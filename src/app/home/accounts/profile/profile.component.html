@@ -1,0 +1,33 @@
+<div class="my-container" *ngIf="user">
+  <div class="card">
+    <div class="card-content">
+      <div class="text-center">
+        <h2 class="d-block">{{ user.username }}</h2>
+        <p>{{ user.email }}</p>
+        <p>{{ user.phone_number }}</p>
+        <br />
+        <hr />
+        <div class="small">
+          <p>{{ user.address_line_1 }}</p>
+          <p>{{ user.address_line_2 }}</p>
+          <p>{{ user.city }}</p>
+          <p>{{ user.address }}</p>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <a routerLink="/edit-profile" class="button follow">Edit profile</a>
+        <a (click)="logout()" class="button secondary">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-content">
+      <div class="text-center">
+        <h2 class="d-block">My Orders</h2>
+      </div>
+      <app-customer-orders [orders]="orders" />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+.cart-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--grey);
+  gap: 0.1rem;
+  padding: 0.2rem 1.2rem;
+  border-radius: 0rem;
+  width: fit-content;
+  justify-content: space-between;
+  @media only screen and (max-width: 600px) {
+    width: 100%;
+  }
+  .bi {
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .qty {
+    font-size: 0.8rem;
+    font-weight: 600;
+    min-width: 2rem;
+    text-align: center;
+  }
+}

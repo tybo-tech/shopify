@@ -1,0 +1,25 @@
+<ng-container *ngIf="slides">
+  <div *ngFor="let slide of slides; let i = index">
+    <div class="slide-settings">
+      <h5>
+      <i (click)="slides.splice(i,1)" class="bi bi-trash"></i>  {{ "Slide " + (i + 1) }}
+      </h5>
+      <label for="text">Text</label>
+      <input type="text" [(ngModel)]="slide.text" />
+
+      <label for="image">Image</label>
+      <app-upload-input imageKey="image" [parentItem]="slide" />
+
+      <label for="subText">SubText</label>
+      <input type="text" [(ngModel)]="slide.subText" />
+
+      <label for="link">Link</label>
+      <input type="text" [(ngModel)]="slide.link" />
+
+      <label for="label">Label</label>
+      <input type="text" [(ngModel)]="slide.label" />
+    </div>
+  </div>
+  <button class="dark" (click)="addSlide()">Add Slide</button>
+
+</ng-container>

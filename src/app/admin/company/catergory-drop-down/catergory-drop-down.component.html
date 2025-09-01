@@ -1,0 +1,14 @@
+<div
+  *ngIf="
+    categories &&
+    section &&
+    section.settings &&
+    section.settings['Select Category']
+  "
+>
+  <select name="" id="" [(ngModel)]="section.settings['Select Category'].value">
+    <option *ngFor="let item of categories" value="{{ item.id }}">
+      {{ item.name }}
+    </option>
+  </select>
+</div>

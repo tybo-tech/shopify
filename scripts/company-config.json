@@ -1,0 +1,76 @@
+{
+  "companies": {
+    "1": {
+      "name": "Sethele Trading Pty Ltd",
+      "domain": "https://www.setheletrading.com",
+      "title": "Sethele Trading Pty Ltd: Your Destination for Personalized Excellence",
+      "description": "Explore personalized school uniforms, safety clothing, corporate gifts, and sports apparel at Sethele Trading Pty Ltd. Elevate your style, safety, and success with our curated collections.",
+      "twitterHandle": "@YourTwitterHandle",
+      "socialImage": "https://store.tybo.co.za/api/api/upload/uploads/17068461691701598728.webp"
+    },
+    "2": {
+      "name": "Mollo Klothing",
+      "domain": "https://www.molloklothing.com",
+      "title": "Mollo Klothing - Your Streetwear Destination",
+      "description": "Explore Mollo Klothing's unique streetwear collections, featuring hoodies, tracksuits, shirts, hats, and more. Elevate your style with comfort and individuality.",
+      "twitterHandle": "@MolloKlothing",
+      "socialImage": "https://molloklothing.co.za/og-image.jpg"
+    },
+    "3": {
+      "name": "Tybo Solution",
+      "domain": "https://www.tybofashion.com",
+      "title": "Tybo Solution - Discover Unique Fashion in South Africa",
+      "description": "Discover unique styles on Tybo Solution, connecting you with talented fashion designers. Explore ready-to-wear masterpieces and personalized designs tailored just for you.",
+      "twitterHandle": "@tybofashion",
+      "socialImage": "https://tybofashion.co.za/og-image.jpg"
+    },
+    "4": {
+      "name": "Eye in the Sky",
+      "domain": "https://www.eyeinthesky.com",
+      "title": "Eye in the Sky - CCTV and Automation Specialists",
+      "description": "Eye in the Sky specializes in CCTV sales, installation, and automation solutions. Discover high-quality security and automation products tailored to your needs.",
+      "twitterHandle": "@eyeinthesky",
+      "socialImage": "https://eyeinthesky.com/og-image.jpg"
+    },
+    "5": {
+      "name": "Scentaholics",
+      "domain": "https://www.scentaholics.com",
+      "title": "Scentaholics - Your Luxury Perfume Destination",
+      "description": "Discover luxury perfumes at affordable rates and elevate your fragrance experience with Scentaholics. Explore our unique collection and learn about perfume trends and application techniques.",
+      "twitterHandle": "@Scentaholics",
+      "socialImage": "https://scentaholics.com/og-image.jpg"
+    },
+    "6": {
+      "name": "Niche Trading",
+      "domain": "https://www.nichetrading.com",
+      "title": "Niche Trading: Premium Outdoor Furniture & Custom Branding",
+      "description": "Discover luxury foldable wooden chairs, branded seating, and premium outdoor furniture. Perfect for events, poolside relaxation, and business promotions.",
+      "twitterHandle": "@YourTwitterHandle",
+      "socialImage": "URL_TO_YOUR_SOCIAL_MEDIA_SHARE_IMAGE"
+    },
+    "7": {
+      "name": "Custom Threads Co.",
+      "domain": "https://www.customthreadsco.com",
+      "title": "Custom Threads Co. | Premium Printed T-Shirts & Apparel",
+      "description": "Custom Threads Co. offers high-quality, custom-printed t-shirts and trendy apparel. Create your unique style or shop our curated collections. Fast nationwide delivery!",
+      "twitterHandle": "@CustomThreadsCo",
+      "socialImage": "https://www.customthreadsco.com/images/social-share.jpg"
+    },
+    "8": {
+      "name": "Mayanda Empire",
+      "domain": "https://www.mayandaempire.co.za",
+      "title": "Mayanda Empire | Authentic South African Football Merchandise",
+      "description": "Mayanda Empire is South Africa's movement for authentic football merchandise, connecting supporters to their clubs with official gear, community impact, and match-day experiences. Shop jerseys, apparel, and streetwear that empower real fans.",
+      "twitterHandle": "@MayandaEmpire",
+      "socialImage": "https://www.mayandaempire.co.za/images/social-share.jpg"
+    },
+    "10": {
+      "name": "Scentaholics",
+      "domain": "https://www.scentaholics.com",
+      "title": "Scentaholics - Your Luxury Perfume Destination",
+      "description": "Discover luxury perfumes at affordable rates and elevate your fragrance experience with Scentaholics. Explore our unique collection and learn about perfume trends and application techniques.",
+      "twitterHandle": "@Scentaholics",
+      "socialImage": "https://scentaholics.com/og-image.jpg"
+    }
+  }
+}

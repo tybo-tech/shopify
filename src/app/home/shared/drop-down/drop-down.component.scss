@@ -1,0 +1,22 @@
+label {
+  font-size: 0.7rem;
+}
+.chips {
+  .items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    .chip {
+      border: 1px solid black;
+      color: black;
+      padding: 6px 20px;
+      font-size: 12px;
+      border-radius: 24px;
+      cursor: pointer;
+    }
+    .active {
+      background: black;
+      color: white;
+    }
+  }
+}

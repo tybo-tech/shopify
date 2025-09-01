@@ -1,0 +1,21 @@
+<img
+  class="phone-only"
+  [src]="url"
+  *ngIf="!isLink"
+  [style.height]="phoneHeight + 'px'"
+  alt=""
+/>
+<a *ngIf="isLink" class="phone-only" [routerLink]="route">
+  <img [src]="url" [style.height]="phoneHeight + 'px'" alt="" />
+</a>
+
+<img
+  class="pc-only"
+  [src]="url"
+  [style.height]="logoHeight + 'px'"
+  *ngIf="!isLink"
+  alt=""
+/>
+<a class="pc-only" *ngIf="isLink" [routerLink]="route">
+  <img [src]="url" [style.height]="logoHeight + 'px'" alt="" />
+</a>

@@ -1,0 +1,32 @@
+.slider-container {
+  padding: 1rem 0;
+  display: grid;
+  grid-template-columns: 777px auto;
+  gap: 1rem;
+
+  @media only screen and (max-width: 600px) {
+    grid-template-columns: 100%;
+    padding: 1rem;
+  }
+}
+
+.images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 0 0.5rem;
+
+  @media only screen and (max-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+  }
+  a {
+    img {
+      width: 100%;
+      transition: all 0.5s;
+      position: relative;
+      &:hover {
+        filter: grayscale(100%);
+      }
+    }
+  }
+}

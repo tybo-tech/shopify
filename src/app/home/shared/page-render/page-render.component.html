@@ -1,0 +1,52 @@
+<ng-container *ngIf="page && company && (dataId || dataId === 0)">
+  <ng-container *ngFor="let section of page.sections">
+    <ng-container [ngSwitch]="section.type">
+      <app-shop
+        [section]="section"
+        *ngSwitchCase="'all-products'"
+        [dataId]="dataId"
+      />
+      <app-contact-us
+        [company]="company"
+        [section]="section"
+        *ngSwitchCase="'contact-form'"
+      />
+      <!-- <h1>
+    {{section.type}}
+   </h1> -->
+      <app-hero-slider [section]="section" *ngSwitchCase="'hero-slider'" />
+      <app-shopping-hero [section]="section" *ngSwitchCase="'hero-shopping'" />
+      <app-feature-intro1
+        [section]="section"
+        *ngSwitchCase="'feature-intro1'"
+      />
+      <app-collection-group [section]="section" *ngSwitchCase="'collection-group'" />
+      <app-two-side-hero [section]="section" *ngSwitchCase="'hero-2-cols'" />
+      <app-join-as-owner [section]="section" *ngSwitchCase="'join-as-owner'" />
+      <app-center-hero [section]="section" *ngSwitchCase="'center-hero'" />
+      <app-shopping-brands [section]="section" *ngSwitchCase="'brands'" />
+      <app-featured-products
+        [section]="section"
+        *ngSwitchCase="'featured-products'"
+      />
+      <app-about-us-details  *ngSwitchCase="'about-details'"/>
+      <app-featured-categories-betta
+        [section]="section"
+        *ngSwitchCase="'featured-categories'"
+      />
+      <!-- <app-featured-categories
+        [section]="section"
+        *ngSwitchCase="'featured-categories'"
+      /> -->
+      <app-all-categories
+        [section]="section"
+        *ngSwitchCase="'all-categories'"
+      />
+      <app-gallery
+        [section]="section"
+        [gellery]="company.metadata.images || []"
+        *ngSwitchCase="'gallery'"
+      />
+    </ng-container>
+  </ng-container>
+</ng-container>

@@ -1,0 +1,37 @@
+.slider {
+  position: relative;
+  .image-container {
+    overflow: hidden; // Ensure images don't overflow slider container
+    // height: 401px;
+    img {
+      width: 100%;
+      transition: opacity 0.5s ease-in-out; // Add transition for opacity
+    }
+  }
+  .arrows {
+    position: absolute;
+    top: 42%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    width: 100%;
+    .arrow {
+      background: rgba(0, 0, 0, 0.487);
+      color: #ffffff;
+      padding: 0.5rem;
+      border-radius: 0;
+      position: absolute;
+      box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+      cursor: pointer;
+      &:hover {
+        background: #193558;
+        color: white;
+      }
+    }
+    .left {
+      left: 0;
+    }
+    .right {
+      right: 0;
+    }
+  }
+}

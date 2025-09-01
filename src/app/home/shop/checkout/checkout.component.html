@@ -1,0 +1,132 @@
+<div
+  class="checkout-modal dark-scrollbar"
+  *ngIf="company && cartHelper.order && company.logo"
+>
+  <div class="top-bar">
+    <div class="container">
+      <header class="d-flex space-between">
+        <app-logo height="5rem" phoneHeight="3rem" [url]="company.logo" />
+
+        <section class="d-flex gap-1">
+          <a href="">Help</a>
+          <a href="">Cart</a>
+        </section>
+      </header>
+    </div>
+  </div>
+  <div class="container section mt-2">
+    <div class="grid-2 gap-5">
+      <section id="section-1">
+        <h1>Check out</h1>
+        <!-- <p class="mt-2">
+          Login or create an account for easy checkout, or enter your details
+          below.
+        </p>
+        <div class="grid-2">
+          <a routerLink="/login" class="button dark">Login</a>
+          <a routerLink="/sign-up" class="button dark">Sign up</a>
+        </div>
+        <hr /> -->
+
+        <p class="mt-2">How would you like to get your order?</p>
+        <div class="delivery">
+          <!-- <app-radio-button
+            [options]="deliveryOptions"
+            [selectedValue]="cartHelper.order?.metadata?.deliveryMethod || ''"
+            (valueChange)="cartHelper.updateDelivery($event, company)"
+          /> -->
+          <select
+            [(ngModel)]="cartHelper.order.metadata.deliveryId"
+            (change)="cartHelper.updateDelivery(company)"
+            name=""
+            id=""
+            *ngIf="
+              company.metadata.deliveryFeesTypes &&
+              company.metadata.deliveryFeesTypes.length > 0 &&
+              cartHelper.order
+            "
+          >
+            <option
+              [value]="item.id"
+              *ngFor="let item of company.metadata.deliveryFeesTypes"
+            >
+              {{ item.name }} - {{ item.price | currency : "R" }}
+            </option>
+          </select>
+          <div class="error" *ngIf="validations.deliveryError">
+            <i class="bi bi-exclamation-triangle"></i>
+            {{ validations.deliveryError }}
+          </div>
+        </div>
+
+        <h5 class="mt-2">
+          {{
+            user && user.isLoggedIn
+              ? "Hey " +
+                user.username +
+                ", Please confirm your contact and delivery information."
+              : "Enter your delivery Information"
+          }}
+        </h5>
+        <p *ngIf="!user?.email" class="small mt-1">
+          Already have an account?
+          <a
+            class="info"
+            [routerLink]="['/login']"
+            [queryParams]="{ back: 'checkout' }"
+            >Login</a
+          >
+          or
+          <a
+            class="info"
+            [routerLink]="['/sign-up']"
+            [queryParams]="{ back: 'checkout' }"
+            >Sign up</a
+          >
+          for easy checkout
+        </p>
+
+        <div class="group">
+          <div class="mt-1"></div>
+          <app-checkout-form
+            [validations]="validations"
+            [order]="cartHelper.order"
+            (valueChange)="cartHelper.onCustomerChange($event)"
+          />
+        </div>
+
+        <p class="mt-2">Choose Payment method</p>
+        <div class="delivery">
+          <app-radio-button
+            [selectedValue]="cartHelper.order.payment_method || ''"
+            [options]="paymentOptions"
+            (valueChange)="
+              cartHelper.updatePayment($event); showPopup = $event === 'tranfer'
+            "
+          />
+        </div>
+        <div class="actions">
+          <button class="btn" (click)="placeOrder()">Place order</button>
+        </div>
+        <div class="error" *ngIf="validations.deliveryError">
+          <br />
+          <i class="bi bi-exclamation-triangle"></i> Please scroll up and fix
+          the errors.
+        </div>
+      </section>
+      <section id="section-1">
+        <app-order-summary />
+        <app-payment-forms
+          [cartHelper]="cartHelper"
+          [payfast]="returnUrls"
+          *ngIf="returnUrls.shopingSuccesfulUrl"
+        />
+      </section>
+    </div>
+  </div>
+  <app-popup
+    [company]="company"
+    (closePopup)="closePopup()"
+    *ngIf="showPopup"
+  />
+</div>

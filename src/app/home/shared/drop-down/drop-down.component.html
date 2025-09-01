@@ -1,0 +1,27 @@
+<div class="dropdown" *ngIf="isDropDown">
+  <label for="" *ngIf="label">{{ label }}</label>
+  <select name="" id="" [(ngModel)]="selectedValue" (change)="selectItem()">
+    <option *ngFor="let item of items" [value]="item.value">
+      {{ item.value }}
+    </option>
+  </select>
+</div>
+
+<div class="chips">
+  <label for="" *ngIf="label">{{ label }}</label>
+  <div class="items">
+    <div
+      class="chip"
+      (click)="selectedValue = item.value; selectItem()"
+      [ngClass]="{ active: item.value === selectedValue }"
+      *ngFor="let item of items"
+    >
+      <ng-container *ngIf="item.type === 'image'">
+      <img [src]="item.value" style="width: 2.5rem;" alt="">
+      </ng-container>
+      <ng-container *ngIf="item.type !== 'image'">
+        {{ item.value }}</ng-container
+      >
+    </div>
+  </div>
+</div>

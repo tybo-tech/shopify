@@ -1,0 +1,6 @@
+<h1
+  *ngIf="settings && settings['Heading Color'] && settings['Heading']"
+  [style.color]="settings['Heading Color'].value"
+>
+  {{ settings["Heading"].value }}
+</h1>

@@ -1,0 +1,38 @@
+$size: 60px; /* Adjust the size of the SVG icon */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    
+    .empty-state-image {
+      margin-bottom: 20px;
+      
+      svg {
+        width: $size; /* Adjust the size of the SVG icon */
+        height: $size;
+        fill: #878787; /* Change the color as needed */
+      }
+    }
+    
+    .empty-state-text {
+      text-align: center;
+      
+      h2 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #555;
+      }
+      
+      p {
+        font-size: 18px;
+        color: #555; /* Change the text color as needed */
+      }
+    }
+  }
+
+  .button{
+    margin: 2rem auto;
+  }
+  

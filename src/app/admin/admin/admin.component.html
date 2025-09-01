@@ -1,0 +1,46 @@
+<div class="admin">
+  <div class="d-flex nav">
+    <a
+      *ngFor="let item of list"
+      [routerLink]="item.link"
+      [routerLinkActiveOptions]="{ exact: true }"
+      routerLinkActive="router-link-active"
+    >
+      {{ item.name }}
+    </a>
+    <a (click)="logout()">Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="top-bar">
+      <i class="bi bi-list" (click)="toggle()"></i>
+
+      <div class="items" [ngClass]="menuClasses">
+        <a  (click)="toggle()"
+          *ngFor="let item of list"
+          [routerLink]="item.link"
+          [routerLinkActiveOptions]="{ exact: true }"
+          routerLinkActive="router-link-active"
+        >
+          {{ item.name }}
+        </a>
+        <a (click)="logout()">Logout</a>
+      </div>
+    </div>
+    <router-outlet></router-outlet>
+  </div>
+</div>
+
+<div class="loader d-flex fixed" *ngIf="ux?.loading">
+  <img src="https://store.tybo.co.za/files/loader.gif" alt="" />
+  <p class="pulse">Please wait...</p>
+</div>
+
+<div
+  class="toast fixed slide-from-top"
+  *ngIf="ux?.message"
+  style="animation-duration: 0.4s"
+>
+  <div><i class="bi bi-info-circle-fill"></i> {{ ux?.message }}</div>
+  <i (click)="closeToast()" class="bi bi-x-lg pointer"></i>
+</div>
