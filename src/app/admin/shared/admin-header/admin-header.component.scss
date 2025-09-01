@@ -1,21 +1,281 @@
-/* ---------- Page shell + alignment ---------- */
-:root {
-  /* header height for offset calculations */
+// AdminHeaderComponent - Integrated with existing design system
+.admin-header-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--white);
+  box-shadow: var(--box-shadow-x);
+  border-bottom: var(--border);
   --admin-header-h: 76px;
-  --page-max: 1200px;
 }
 
-.page-shell {
-  padding-inline: clamp(1rem, 2vw, 1.5rem);
-  margin-inline: auto;
-  max-width: var(--page-max);
+.admin-header {
+  background: var(--white);
+  padding: 1.5rem 2rem;
+
+  @media only screen and (max-width: 600px) {
+    padding: 1rem 1.5rem;
+  }
 }
 
-/* Flex layout: main + right rail */
-.page-flex {
+.header-content {
   display: flex;
-  align-items: flex-start; /* keep headers, list, and rail aligned on top */
-  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  max-width: var(--page-max, 1200px);
+
+  @media only screen and (max-width: 768px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+
+// Left Section
+.header-left {
+  flex: 1;
+  min-width: 0;
+}
+
+// Right Section
+.header-right {
+  flex-shrink: 0;
+
+  @media only screen and (max-width: 768px) {
+    width: 100%;
+  }
+}
+
+// Breadcrumbs - Using your existing text utilities
+.breadcrumb-nav {
+  margin-bottom: 0.5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.75rem;
+  align-items: center;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  color: var(--grey);
+  font-weight: 500;
+
+  &:not(:last-child)::after {
+    content: '/';
+    margin: 0 0.5rem;
+    color: var(--grey-light);
+    font-weight: 400;
+  }
+
+  &.active {
+    color: var(--black);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    font-weight: 500;
+
+    &:hover {
+      color: var(--primary);
+    }
+  }
+}
+
+// Title Section - Using your typography system
+.title-section {
+  margin-top: 0.25rem;
+}
+
+.page-title {
+  color: var(--black);
+  font-size: 1.875rem;
+  font-weight: 800; // Using your h1 font-weight
+  margin: 0;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-family: var(--default-font-family);
+
+  @media only screen and (max-width: 768px) {
+    font-size: 1.5rem;
+  }
+}
+
+.page-subtitle {
+  color: var(--grey);
+  font-size: 0.75rem; // Using your label font-size
+  margin: 0.25rem 0 0 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+// Actions - Integrating with your button system
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+
+  @media only screen and (max-width: 768px) {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  @media only screen and (max-width: 480px) {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.action-btn {
+  // Base styles from your button system
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 12px 24px; // Slightly smaller than your default 18px 36px
+  border: none;
+  border-radius: 4px; // Using your border-radius
+  font-weight: 600;
+  font-size: 0.7rem; // Using your button font-size
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  line-height: 1.5;
+  text-align: center;
+
+  i {
+    font-size: 0.875rem;
+  }
+
+  // Primary - Using your primary color
+  &.btn-primary {
+    background-color: var(--primary);
+    color: var(--white);
+    box-shadow: var(--box-shadow-x);
+
+    &:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+      box-shadow: var(--box-shadow);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: var(--box-shadow-x);
+    }
+  }
+
+  // Secondary - Using your secondary button style
+  &.btn-secondary {
+    background: var(--cloud);
+    color: var(--black);
+    border: var(--border);
+    box-shadow: var(--box-shadow-x);
+
+    &:hover {
+      background: var(--grey-light);
+      transform: translateY(-1px);
+      box-shadow: var(--box-shadow);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: var(--box-shadow-x);
+    }
+  }
+
+  // Success
+  &.btn-success {
+    background: #10b981;
+    color: var(--white);
+    box-shadow: var(--box-shadow-x);
+
+    &:hover {
+      background: #059669;
+      transform: translateY(-1px);
+      box-shadow: var(--box-shadow);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: var(--box-shadow-x);
+    }
+  }
+
+  // Danger
+  &.btn-danger {
+    background: #ef4444;
+    color: var(--white);
+    box-shadow: var(--box-shadow-x);
+
+    &:hover {
+      background: #dc2626;
+      transform: translateY(-1px);
+      box-shadow: var(--box-shadow);
+    }
+
+    &:active {
+      transform: translateY(0);
+      box-shadow: var(--box-shadow-x);
+    }
+  }
+
+  // Mobile responsiveness
+  @media only screen and (max-width: 480px) {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+// Responsive Design - Using your existing breakpoints
+@media only screen and (max-width: 1024px) {
+  .header-content {
+    gap: 1.5rem;
+  }
+
+  .action-btn {
+    padding: 10px 20px;
+    font-size: 0.65rem;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  :root {
+    --admin-header-h: 68px;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .header-left {
+    width: 100%;
+  }
+
+  .header-right {
+    width: 100%;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+  }
 }
 
 /* Left content grows, right rail is fixed width */

@@ -62,8 +62,7 @@
   gap: 2rem;
 }
 
-// DASHBORD
-
+/* ---------- IMPORTANT: Admin header integration ---------- */
 .layout {
   display: grid;
   grid-template-columns: 250px auto;
@@ -72,20 +71,17 @@
   }
 
   main {
-    padding: 1.5rem;
+    padding: 0 1.5rem 1.5rem; // Remove top padding since header is sticky
     overflow: hidden;
-    max-height: 100vh;
-    // max-width: 1200px;
     position: relative;
-    padding-top: 5rem;
     @media only screen and (max-width: 600px) {
-      padding: 0.5rem;
-      padding-top: 4.5rem;
+      padding: 0 0.5rem 0.5rem;
     }
   }
   .main {
     max-height: 94vh;
     overflow: auto;
+    padding-top: 0; // Header is sticky now, no need to push down
     padding-bottom: 2rem !important;
   }
   header {

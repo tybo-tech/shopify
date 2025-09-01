@@ -17,13 +17,14 @@ import { BrandsComponent } from './shop/brands/brands.component';
 import { BrandComponent } from './shop/brand/brand.component';
 import { AddBrandComponent } from './shop/add-brand/add-brand.component';
 import { CategoryManagerComponent } from './categories/category-manager/category-manager.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 const routes: Routes = [
   {
     path: '',
     component: AdminComponent,
     children: [
-      { path: '', component: ListProductsComponent },
+      { path: '', component: DashboardComponent },
       { path: 'list-products', component: ListProductsComponent },
       { path: 'manage-categories',
         component: CategoryManagerComponent },
