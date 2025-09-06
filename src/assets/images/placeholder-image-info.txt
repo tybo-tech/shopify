@@ -1,0 +1,13 @@
+PLACEHOLDER IMAGE NEEDED
+========================
+
+This file should be a placeholder product image (placeholder-product.png).
+
+Recommended specifications:
+- Size: 400x400 pixels
+- Format: PNG with transparency
+- Content: Simple gray rectangle with "No Image" text
+- Background: Light gray (#f3f4f6)
+- Text: Dark gray (#374151)
+
+This placeholder will be used when product images fail to load or are not available.

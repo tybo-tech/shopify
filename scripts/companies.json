@@ -71,10 +71,10 @@
       }
     },
     "niche": {
-      "id": 6,
-      "name": "Niche Trading",
+      "id": 10,
+      "name": "niche",
       "baseUrl": "https://nichetrading.co.za",
-      "domain": "https://www.nichetrading.com",
+      "domain": "https://www.nichetrading.co.za",
       "seo": {
         "title": "Niche Trading: Premium Outdoor Furniture & Custom Branding",
         "description": "Discover luxury foldable wooden chairs, branded seating, and premium outdoor furniture. Perfect for events, poolside relaxation, and business promotions.",

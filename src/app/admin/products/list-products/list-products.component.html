@@ -1,15 +1,119 @@
-<!-- Admin Header Component -->
-<app-admin-header
-  title="Products"
-  subtitle="Manage your product inventory and catalog"
-  [breadcrumbs]="breadcrumbs"
-  [actions]="headerActions">
-</app-admin-header>
+<!-- Professional Products Management Interface -->
+<div class="products-container">
+  <!-- Simplified Products Header -->
+  <div class="products-header">
+    <div class="search-filter-container">
+      <div class="search-box">
+        <i class="bi bi-search search-icon"></i>
+        <input type="text" class="search-input" placeholder="Search products..." [(ngModel)]="searchTerm" (input)="filterProducts()">
+      </div>
+      <button class="filter-btn">
+        <i class="bi bi-funnel"></i>
+        Filters
+      </button>
+    </div>
 
-<div class="form form-card w-600 mb-2">
-  <app-list-view
-    *ngIf="items"
-    [items]="items"
-    (deleteEVent)="deleteEVent($event)"
-  ></app-list-view>
+    <div class="view-options">
+      <button class="action-btn btn-secondary">
+        <i class="bi bi-grid"></i>
+      </button>
+      <button class="action-btn btn-secondary">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="loading-content">
+      <div class="loading-spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+      </div>
+      <h3 class="loading-title">Loading Products</h3>
+      <p class="loading-subtitle">Fetching your product catalog...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !isLoading" class="error-container">
+    <div class="error-content">
+      <i class="bi bi-exclamation-triangle error-icon"></i>
+      <h3>Unable to Load Products</h3>
+      <p>{{ error }}</p>
+      <button class="btn btn-primary" (click)="loadProducts()">
+        <i class="bi bi-arrow-clockwise"></i>
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Products Grid - Template Style -->
+  <div *ngIf="!isLoading && !error" class="products-grid">
+    <!-- Empty State -->
+    <div *ngIf="filteredProducts.length === 0" class="empty-state">
+      <div class="empty-content">
+        <i class="bi bi-box empty-icon"></i>
+        <h3>No Products Found</h3>
+        <p *ngIf="searchTerm">
+          Try adjusting your search criteria.
+        </p>
+        <p *ngIf="!searchTerm">
+          Start by adding your first product to the catalog.
+        </p>
+        <button class="btn btn-primary" routerLink="/admin/add-product">
+          <i class="bi bi-plus-lg"></i>
+          Add First Product
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Cards - Exact Template Style -->
+    <div *ngFor="let product of filteredProducts" class="product-card">
+      <div class="product-image">
+        <div *ngIf="product.featured" class="product-badge">Featured</div>
+        <div *ngIf="!product.featured" class="product-badge">New</div>
+
+        <i class="bi bi-box-seam" style="font-size: 3rem;"></i>
+      </div>
+
+      <div class="product-details">
+        <h3 class="product-title">{{ product.name }}</h3>
+        <div class="product-category">Electronics • General</div>
+        <p class="product-description">{{ product.description || 'No description available for this product.' }}</p>
+
+        <div class="product-meta">
+          <div class="product-price">{{ formatPrice(product.price) }}</div>
+          <div class="product-stock" [ngClass]="getStockStatus(product.quantity).class">
+            <i class="bi bi-check-circle"></i>
+            {{ getStockStatus(product.quantity).label }}
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <button class="action-btn btn-secondary" (click)="editProduct(product)">
+            <i class="bi bi-pencil"></i> Edit
+          </button>
+          <button class="action-btn btn-success" (click)="viewProduct(product)">
+            <i class="bi bi-eye"></i> View
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="!isLoading && !error && filteredProducts.length > 0" class="pagination">
+    <button class="pagination-btn">
+      <i class="bi bi-chevron-left"></i>
+    </button>
+    <button class="pagination-btn active">1</button>
+    <button class="pagination-btn">2</button>
+    <button class="pagination-btn">3</button>
+    <button class="pagination-btn">4</button>
+    <button class="pagination-btn">
+      <i class="bi bi-chevron-right"></i>
+    </button>
+  </div>
 </div>

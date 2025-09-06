@@ -1,5 +1,7 @@
-export const BASE = 'https://scenta-holics.com';
+export const BASE = 'https://nichetrading.co.za';
 export const api = `${BASE}/api/api`;
+
+// export const BASE = 'https://scenta-holics.com';
 
 // export const BASE = 'http://localhost:8080';
 
@@ -42,7 +44,7 @@ export const VARIATION_TYPES = [
 ];
 export const PRODUCT_TYPES = ['Simple product', 'Customizable product'];
 // export const COMPANY_ID = 3;
-export const COMPANY_ID = 1;
+export const COMPANY_ID = 10;
 export const BOOLARRAY = [
   { label: 'Yes', value: 1 },
   { label: 'No', value: 0 },

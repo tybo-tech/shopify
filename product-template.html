@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopVista - Products Management</title>
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --white: #ffffff;
+            --cloud: #f8fafc;
+            --grey-light: #e2e8f0;
+            --grey: #64748b;
+            --black: #1e293b;
+            --primary: #f59e0b;
+            --secondary: #3b82f6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --purple: #8b5cf6;
+            --border: 1px solid #e2e8f0;
+            --box-shadow-x: 0 1px 3px rgba(2, 6, 23, 0.1);
+            --box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --box-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --default-font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --page-max: 1400px;
+            --admin-header-h: 76px;
+            --sidebar-width: 260px;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--default-font-family);
+            background-color: #f1f5f9;
+            color: var(--black);
+            line-height: 1.5;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--white);
+            border-right: var(--border);
+            padding: 1.5rem 1rem;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            z-index: 900;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0 0.75rem 1.5rem;
+            border-bottom: var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo-icon {
+            background: var(--primary);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--grey);
+            padding: 0 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            color: var(--grey);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--cloud);
+            color: var(--primary);
+        }
+
+        .nav-item i {
+            font-size: 1.25rem;
+            width: 24px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            min-height: 100vh;
+        }
+
+        /* Admin Header Styles */
+        .admin-header-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: var(--box-shadow-x);
+            border-bottom: var(--border);
+        }
+
+        .admin-header {
+            background: var(--white);
+            padding: 1.5rem 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: var(--page-max);
+            margin: 0 auto;
+        }
+
+        .header-left {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header-right {
+            flex-shrink: 0;
+            align-self: flex-start;
+        }
+
+        .breadcrumb-nav {
+            margin-bottom: 0.75rem;
+        }
+
+        .breadcrumb {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.75rem;
+            align-items: center;
+        }
+
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            color: var(--grey);
+            font-weight: 500;
+        }
+
+        .breadcrumb-item:not(:last-child)::after {
+            content: '/';
+            margin: 0 0.5rem;
+            color: var(--grey-light);
+            font-weight: 400;
+        }
+
+        .breadcrumb-item.active {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .breadcrumb-item a {
+            color: var(--grey);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            font-weight: 500;
+        }
+
+        .breadcrumb-item a:hover {
+            color: var(--primary);
+        }
+
+        .title-section {
+            margin-top: 0.25rem;
+        }
+
+        .page-title {
+            color: var(--black);
+            font-size: 1.875rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            letter-spacing: -0.025em;
+        }
+
+        .page-subtitle {
+            color: var(--grey);
+            font-size: 0.875rem;
+            margin: 0.5rem 0 0 0;
+            line-height: 1.4;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-direction: row;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            line-height: 1.5;
+            text-align: center;
+            min-height: 40px;
+            font-family: inherit;
+        }
+
+        .action-btn:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .action-btn i {
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+
+        .action-btn.btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            border: 1px solid var(--primary);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-primary:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .action-btn.btn-primary:active {
+            transform: translateY(0);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-secondary {
+            background: var(--white);
+            color: var(--black);
+            border: var(--border);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-secondary:hover:not(:disabled) {
+            background: var(--cloud);
+            transform: translateY(-1px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .action-btn.btn-secondary:active {
+            transform: translateY(0);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-success {
+            background: var(--success);
+            color: var(--white);
+            border: 1px solid var(--success);
+            box-shadow: var(--box-shadow-x);
+        }
+
+        .action-btn.btn-success:hover:not(:disabled) {
+            opacity: 0.9;
+            transform: translateY(-1px);
+            box-shadow: var(--box-shadow);
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            max-width: var(--page-max);
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Products List Styles */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .search-filter-container {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-input {
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: var(--border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            width: 280px;
+            background: var(--white);
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            color: var(--grey);
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            background: var(--white);
+            border: var(--border);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            background: var(--cloud);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow-x);
+            border: var(--border);
+            transition: all 0.2s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--box-shadow);
+        }
+
+        .product-image {
+            height: 200px;
+            width: 100%;
+            background: var(--cloud);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--grey);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: var(--primary);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .product-details {
+            padding: 1.25rem;
+        }
+
+        .product-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--black);
+        }
+
+        .product-category {
+            font-size: 0.875rem;
+            color: var(--grey);
+            margin-bottom: 0.75rem;
+        }
+
+        .product-description {
+            font-size: 0.875rem;
+            color: var(--grey);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--black);
+        }
+
+        .product-stock {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .high-stock {
+            color: var(--success);
+        }
+
+        .medium-stock {
+            color: var(--primary);
+        }
+
+        .low-stock {
+            color: var(--danger);
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .product-actions .action-btn {
+            flex: 1;
+            padding: 0.5rem;
+            font-size: 0.8125rem;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .pagination-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            border: var(--border);
+            background: var(--white);
+            color: var(--black);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pagination-btn:hover {
+            background: var(--cloud);
+        }
+
+        .pagination-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        /* Responsive Design */
+        @media only screen and (max-width: 1024px) {
+            .header-content {
+                gap: 1.5rem;
+            }
+
+            .action-btn {
+                padding: 10px 16px;
+                font-size: 0.8125rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media only screen and (max-width: 900px) {
+            .products-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-filter-container {
+                width: 100%;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1.5rem;
+            }
+
+            .header-right {
+                align-self: stretch;
+            }
+
+            .header-actions {
+                justify-content: flex-start;
+                width: 100%;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        @media only screen and (max-width: 600px) {
+            :root {
+                --admin-header-h: 68px;
+            }
+
+            .admin-header {
+                padding: 1rem 1.5rem;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .header-left {
+                width: 100%;
+            }
+
+            .header-right {
+                width: 100%;
+            }
+
+            .header-actions {
+                width: 100%;
+                justify-content: flex-start;
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+                min-width: 0;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .page-subtitle {
+                font-size: 0.8125rem;
+            }
+
+            .dashboard-content {
+                padding: 1.5rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--grey);
+            cursor: pointer;
+            margin-right: 1rem;
+        }
+
+        @media only screen and (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Component -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="bi bi-cart3"></i>
+                </div>
+                <span>ShopVista</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <h3 class="nav-title">Main</h3>
+            <a class="nav-item" onclick="navigateTo('dashboard')">
+                <i class="bi bi-speedometer2"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="nav-item" onclick="navigateTo('orders')">
+                <i class="bi bi-cart"></i>
+                <span>Orders</span>
+            </a>
+            <a class="nav-item active">
+                <i class="bi bi-box-seam"></i>
+                <span>Products</span>
+            </a>
+            <a class="nav-item" onclick="navigateTo('customers')">
+                <i class="bi bi-people"></i>
+                <span>Customers</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <h3 class="nav-title">Management</h3>
+            <a class="nav-item" onclick="navigateTo('analytics')">
+                <i class="bi bi-bar-chart"></i>
+                <span>Analytics</span>
+            </a>
+            <a class="nav-item" onclick="navigateTo('discounts')">
+                <i class="bi bi-tags"></i>
+                <span>Discounts</span>
+            </a>
+            <a class="nav-item" onclick="navigateTo('reviews')">
+                <i class="bi bi-chat-left-text"></i>
+                <span>Reviews</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <h3 class="nav-title">Settings</h3>
+            <a class="nav-item" onclick="navigateTo('settings')">
+                <i class="bi bi-gear"></i>
+                <span>Store Settings</span>
+            </a>
+            <a class="nav-item" onclick="navigateTo('payments')">
+                <i class="bi bi-credit-card"></i>
+                <span>Payments</span>
+            </a>
+            <a class="nav-item">
+                <i class="bi bi-box-arrow-right"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Header Component -->
+        <div class="admin-header-sticky">
+            <div class="admin-header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <button class="menu-toggle" onclick="toggleSidebar()">
+                            <i class="bi bi-list"></i>
+                        </button>
+                        <!-- Breadcrumb Navigation -->
+                        <nav class="breadcrumb-nav">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item">
+                                    <a href="#">
+                                        <i class="bi bi-house"></i> Home
+                                    </a>
+                                </li>
+                                <li class="breadcrumb-item">
+                                    <a href="#">Products</a>
+                                </li>
+                                <li class="breadcrumb-item active">
+                                    All Products
+                                </li>
+                            </ol>
+                        </nav>
+
+                        <!-- Title Section -->
+                        <div class="title-section">
+                            <h1 class="page-title">Products Management</h1>
+                            <p class="page-subtitle">Manage your product catalog, inventory, and pricing</p>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Action Buttons -->
+                    <div class="header-right">
+                        <div class="header-actions">
+                            <div class="user-menu">
+                                <div class="user-avatar">SA</div>
+                            </div>
+                            <button type="button" class="action-btn btn-secondary">
+                                <i class="bi bi-bell"></i>
+                            </button>
+                            <button type="button" class="action-btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Add Product
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Content -->
+        <div class="dashboard-content">
+            <div class="products-header">
+                <div class="search-filter-container">
+                    <div class="search-box">
+                        <i class="bi bi-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="Search products...">
+                    </div>
+                    <button class="filter-btn">
+                        <i class="bi bi-funnel"></i>
+                        Filters
+                    </button>
+                </div>
+                
+                <div class="view-options">
+                    <button class="action-btn btn-secondary">
+                        <i class="bi bi-grid"></i>
+                    </button>
+                    <button class="action-btn btn-secondary">
+                        <i class="bi bi-list"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="products-grid">
+                <!-- Product Card 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">New</div>
+                        <i class="bi bi-watch" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Premium Smart Watch</h3>
+                        <div class="product-category">Electronics • Wearables</div>
+                        <p class="product-description">Advanced smartwatch with health monitoring, GPS, and 7-day battery life. Water resistant and compatible with iOS and Android.</p>
+                        <div class="product-meta">
+                            <div class="product-price">$249.99</div>
+                            <div class="product-stock high-stock">
+                                <i class="bi bi-check-circle"></i>
+                                In Stock
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn btn-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="action-btn btn-success">
+                                <i class="bi bi-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Bestseller</div>
+                        <i class="bi bi-phone" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Smartphone X Pro</h3>
+                        <div class="product-category">Electronics • Phones</div>
+                        <p class="product-description">Flagship smartphone with professional camera system, 5G connectivity, and all-day battery life.</p>
+                        <div class="product-meta">
+                            <div class="product-price">$899.99</div>
+                            <div class="product-stock medium-stock">
+                                <i class="bi bi-exclamation-circle"></i>
+                                Low Stock
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn btn-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="action-btn btn-success">
+                                <i class="bi bi-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="bi bi-earbuds" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Wireless Earbuds</h3>
+                        <div class="product-category">Electronics • Audio</div>
+                        <p class="product-description">Noise-cancelling wireless earbuds with 24-hour battery life and premium sound quality.</p>
+                        <div class="product-meta">
+                            <div class="product-price">$129.99</div>
+                            <div class="product-stock high-stock">
+                                <i class="bi bi-check-circle"></i>
+                                In Stock
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn btn-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="action-btn btn-success">
+                                <i class="bi bi-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="bi bi-laptop" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Ultrabook Pro</h3>
+                        <div class="product-category">Electronics • Computers</div>
+                        <p class="product-description">Thin and light laptop with powerful performance, 14-inch display, and all-day battery life.</p>
+                        <div class="product-meta">
+                            <div class="product-price">$1,299.99</div>
+                            <div class="product-stock low-stock">
+                                <i class="bi bi-x-circle"></i>
+                                Out of Stock
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn btn-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="action-btn btn-success">
+                                <i class="bi bi-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 5 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <div class="product-badge">Sale</div>
+                        <i class="bi bi-camera" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">DSLR Camera Kit</h3>
+                        <div class="product-category">Electronics • Photography</div>
+                        <p class="product-description">Professional DSLR camera with lens kit, perfect for beginners and enthusiasts.</p>
+                        <div class="product-meta">
+                            <div class="product-price">$599.99</div>
+                            <div class="product-stock high-stock">
+                                <i class="bi bi-check-circle"></i>
+                                In Stock
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn btn-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="action-btn btn-success">
+                                <i class="bi bi-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 6 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="bi bi-speaker" style="font-size: 3rem;"></i>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">Bluetooth Speaker</h3>
+                        <div class="product-category">Electronics • Audio</div>
+                        <p class="product-description">Portable Bluetooth speaker with 360° sound, waterproof design, and 12-hour playtime.</p>
+                        <div class="product-meta">
+                            <div class="product-price">$79.99</div>
+                            <div class="product-stock high-stock">
+                                <i class="bi bi-check-circle"></i>
+                                In Stock
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn btn-secondary">
+                                <i class="bi bi-pencil"></i> Edit
+                            </button>
+                            <button class="action-btn btn-success">
+                                <i class="bi bi-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pagination">
+                <button class="pagination-btn">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">4</button>
+                <button class="pagination-btn">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+        
+        // Simple JavaScript to demonstrate button functionality
+        document.querySelectorAll('.action-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                if(this.querySelector('.bi-plus-circle')) {
+                    alert('Add Product feature would open here!');
+                } else if(this.querySelector('.bi-bell')) {
+                    alert('Notifications would open here!');
+                } else if(this.querySelector('.bi-eye')) {
+                    alert('View Product details would open here!');
+                } else if(this.querySelector('.bi-pencil')) {
+                    alert('Edit Product would open here!');
+                }
+            });
+        });
+        
+        // Navigation function
+        function navigateTo(page) {
+            alert(`Navigating to ${page} page...`);
+        }
+    </script>
+</body>
+</html>

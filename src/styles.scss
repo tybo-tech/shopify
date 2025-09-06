@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @forward "bootstrap-icons/font/bootstrap-icons.css";
 @forward "./assets/styles/common";
 @forward "./assets/styles/layout";
@@ -6,6 +5,7 @@
 @forward "./assets/styles/keyframes";
 @forward "./assets/styles/scrollers";
 @forward "./assets/styles/overlay";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 :root {
   // Light Theme
 
@@ -19,7 +19,8 @@
   --accent: #030747;
   --grey-light: #dfdede;
   // --primary: #ee684c;
-  --primary: #a78141;
+  // --primary: #a78141;
+  --primary: #3235e0;
   --info: #4d73f2;
   --info-white: #d7e1fc;
   --box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
